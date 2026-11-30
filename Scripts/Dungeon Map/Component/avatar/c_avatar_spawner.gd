@@ -18,6 +18,6 @@ func spawn_player_avatar(avatar_space: Node3D, position: Vector2i) -> C_Player_M
 	player.scale.z = player_avatar_scale
 
 	player.set_up(spacing_x, spacing_z, full_grid_width, full_grid_height)
-	player.set_grid_position(position)
+	player.set_grid_position(position, false)
 
 	return player

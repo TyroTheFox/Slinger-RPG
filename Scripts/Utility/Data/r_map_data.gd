@@ -85,3 +85,10 @@ func convert_grid_room_component_to_dictionary(grid_room_component: C_Grid_Room)
 
 func add_room_square_to_room_list(new_square: C_Room_Square):
     square_list.push_back(new_square.square_id)
+
+func remove_interaction_point_data_from_door_list():
+    for door_entry in door_list:
+        if !door_entry.has("interaction_point"):
+            continue
+
+        door_entry.erase("interaction_point")

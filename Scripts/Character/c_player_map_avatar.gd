@@ -31,8 +31,11 @@ func set_room_list(_room_list: Array[Dictionary], _square_list: Array[C_Room_Squ
 	avatar_grid_navigation_component.room_list = _room_list
 	avatar_grid_navigation_component.square_list = _square_list
 
-func set_grid_position(new_position: Vector2i):
+func set_grid_position(new_position: Vector2i, save_new_position: bool = true):
 	avatar_grid_movement_component.set_position(new_position)
+
+	if save_new_position:
+		SaveManager.set_player_grid_position(avatar_grid_movement_component.grid_position)
 
 	update_ui_event_calls()
 

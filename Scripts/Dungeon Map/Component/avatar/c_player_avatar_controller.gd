@@ -18,10 +18,19 @@ func _on_map_load_complete(map_instance: Room_Map, map_data_component: C_Dungeon
 	avatar_spawner.full_grid_width = map_data_component.full_grid_width
 	avatar_spawner.full_grid_height = map_data_component.full_grid_height
 
-	avatar_instance = avatar_spawner.spawn_player_avatar(map_instance.avatar_space, map_data_component.map_data_resource.avatar_spawn_position)
+	var map_default_spawn_position: Vector2i = map_data_component.map_data_resource.avatar_spawn_position
 
-	map_data_component.room_data_updated.connect(_on_room_data_updated)
-	map_data_component.room_list_updated.connect(_on_room_list_updated)
+	if SaveManager.check_for_first_save_made_status():
+		avatar_instance = avatar_spawner.spawn_player_avatar(map_instance.avatar_space, SaveManager.get_player_grid_position())
+	else:
+		avatar_instance = avatar_spawner.spawn_player_avatar(map_instance.avatar_space, map_default_spawn_position)
+		SaveManager.set_first_save_made_state(true)
+
+	if !map_data_component.room_data_updated.is_connected(_on_room_data_updated):
+		map_data_component.room_data_updated.connect(_on_room_data_updated)
+
+	if !map_data_component.room_list_updated.is_connected(_on_room_data_updated):
+		map_data_component.room_list_updated.connect(_on_room_list_updated)
 
 	avatar_instance.set_room_grid(map_data_component.room_grid)
 	avatar_instance.set_room_list(map_data_component.get_room_list(), map_data_component.get_squares_list())

@@ -47,7 +47,6 @@ func process_room_data() -> void:
 		recreate_map_data_from_saved_data()
 	else:
 		create_map_data_from_base_map_resource()
-		SaveManager.set_first_save_made_state(true)
 
 func recreate_map_data_from_saved_data():
 	var saved_map_data: R_Map_Data = SaveManager.get_map_data_entry_by_name(map_data_resource.name)
@@ -79,8 +78,12 @@ func recreate_map_data_from_saved_data():
 	dungeon_random_encounter_component.restore_data(saved_map_data)
 
 	dungeon_rooms_component.update_room_walls()
+	
 	room_data_updated.emit(room_grid)
 	room_list_updated.emit(dungeon_rooms_component.room_list, dungeon_squares_component.square_list)
+	
+	dungeon_doors_component.update_squares_with_doors()
+	dungeon_doors_component.check_if_attached_to_current_room()
 
 func create_map_data_from_base_map_resource():
 	map_data_resource.calculate_room_data()
@@ -139,7 +142,14 @@ func add_door_to_room(grid_position: Vector2i):
 func update_room_as_traversable_by_grid_position(grid_position: Vector2i):
 	dungeon_rooms_component.update_room_as_traversable_by_grid_position(grid_position)
 
-func update_room_context_display(current_room_id: int):
+func update_room_context_display():
+	var current_player_room = dungeon_rooms_component.find_room_data_from_grid_position(SaveManager.get_player_grid_position())
+
+	if current_player_room.id == -1:
+		return
+	
+	var current_room_id = current_player_room.id
+
 	var context_data: Dictionary = dungeon_room_effect_component.get_context_data_by_room_id(current_room_id)
 
 	if context_data.is_empty():
@@ -151,7 +161,14 @@ func perform_encounter_checks():
 	if allow_for_encounters:
 		dungeon_random_encounter_component.roll_for_encounter()
 
-func update_encounter_check_values(current_room_id: int):
+func update_encounter_check_values():
+	var current_player_room = dungeon_rooms_component.find_room_data_from_grid_position(SaveManager.get_player_grid_position())
+
+	if current_player_room.id == -1:
+		return
+	
+	var current_room_id = current_player_room.id
+
 	var room_effect_data: Dictionary = dungeon_room_effect_component.get_context_data_by_room_id(current_room_id)
 
 	if room_effect_data.is_empty():

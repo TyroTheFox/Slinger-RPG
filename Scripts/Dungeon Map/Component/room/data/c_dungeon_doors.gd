@@ -107,7 +107,6 @@ func update_squares_with_doors():
 
 func create_door_interaction_point(door_data: Dictionary):
 	var dungeon_squares_component: C_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
-	var dungeon_rooms_component: C_Dungeon_Rooms = dungeon_map_component.dungeon_rooms_component
 
 	var square_1: C_Room_Square = dungeon_squares_component.get_square(door_data.square_id_1)
 	var square_2: C_Room_Square = dungeon_squares_component.get_square(door_data.square_id_2)
@@ -122,12 +121,17 @@ func create_door_interaction_point(door_data: Dictionary):
 
 	door_data.set("interaction_point", new_door_interaction_point)
 
+	check_if_attached_to_current_room()
+
+func check_if_attached_to_current_room() -> void:
+	var dungeon_rooms_component: C_Dungeon_Rooms = dungeon_map_component.dungeon_rooms_component
 	var current_player_room = dungeon_rooms_component.find_room_data_from_grid_position(SaveManager.get_player_grid_position())
 
-	if current_player_room.id != -1:
-		check_if_attached_to_current_room(current_player_room.id)
+	if current_player_room.id == -1:
+		return
+	
+	var current_room_id = current_player_room.id
 
-func check_if_attached_to_current_room(current_room_id: int) -> void:
 	for door_data in door_list:
 		if door_data.is_empty():
 			return

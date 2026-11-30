@@ -84,6 +84,8 @@ func set_map_door_data(map_data_name: String, new_door_list: Array[Dictionary], 
 		map_data.door_list = new_door_list.duplicate_deep()
 		map_data.door_index_count = new_door_index_count
 
+		map_data.remove_interaction_point_data_from_door_list()
+
 func set_map_effect_data(map_data_name: String, new_context_list: Array[Dictionary], new_context_index_count: int):
 	var map_data = get_map_data_entry_by_name(map_data_name)
 

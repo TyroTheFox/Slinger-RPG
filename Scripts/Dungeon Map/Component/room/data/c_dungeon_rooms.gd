@@ -341,6 +341,10 @@ func find_room_data_from_grid_position(grid_position: Vector2i) -> Dictionary:
 
 	var return_data = { "id": -1 }
 	var considered_room_square: C_Room_Square = room_grid[grid_position.x][grid_position.y]
+
+	if considered_room_square == null:
+		return return_data
+	
 	var room_index = get_room_data_index_by_id(considered_room_square.room_id)
 
 	if considered_room_square and room_list[room_index]:

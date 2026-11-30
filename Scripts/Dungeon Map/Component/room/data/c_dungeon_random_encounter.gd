@@ -72,6 +72,7 @@ func set_rolls_per_encounter_check_modifier(new_value: int):
 
 func start_encounter():
 	GameManager.set_current_encounter_data(pick_npcs_to_fight(), pick_room_cards(), pick_door_cards())
+	reset_encounter_die()
 	get_tree().call_group("Exploration_Scene", "start_battle_encounter")
 
 func pick_room_cards() -> Array[Dictionary]:
@@ -181,7 +182,7 @@ func restore_data(saved_map_data: R_Map_Data):
 	current_rolls_per_encounter_check = saved_map_data.current_rolls_per_encounter_check
 	rolls_per_encounter_check_modifier = saved_map_data.rolls_per_encounter_check_modifier
 
-	current_encounter_die = saved_map_data.current_encounter_die
+	# current_encounter_die = saved_map_data.current_encounter_die
 
 	npcs_per_encounter = saved_map_data.npcs_per_encounter
 

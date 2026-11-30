@@ -74,7 +74,6 @@ func set_position(new_position: Vector2i):
 	grid_position = new_position
 	update_space_position()
 	update_avatar_position()
-	SaveManager.set_player_grid_position(grid_position)
 
 func set_target_position(new_target_position: Vector2i, move_now: bool = false):
 	if moving:

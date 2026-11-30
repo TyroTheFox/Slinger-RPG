@@ -53,11 +53,11 @@ func switch_back_to_explore_mode():
 	switch_to_explore_camera()
 	menu.show_add_room_button()
 
-func update_player_position_data(current_room_id: int):
-	get_tree().call_group("Exploration_GUI", "check_if_attached_to_current_room", current_room_id)
-	get_tree().call_group("Exploration_Scene", "update_room_context_display", current_room_id)
+func update_player_position_data(_current_room_id: int):
+	get_tree().call_group("Exploration_GUI", "check_if_attached_to_current_room")
+	get_tree().call_group("Exploration_Scene", "update_room_context_display")
 
-	get_tree().call_group("Exploration_Scene", "update_encounter_check_values", current_room_id)
+	get_tree().call_group("Exploration_Scene", "update_encounter_check_values")
 	get_tree().call_group("Exploration_Scene", "perform_encounter_checks")
 
 func start_battle_encounter():
