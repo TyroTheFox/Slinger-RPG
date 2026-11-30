@@ -26,9 +26,9 @@ func load_scene(_scene_path: String) -> void:
 	
 	start_load()
 
-func load_saved_scene(scene_name: String) -> void:
-	if GlobalVariables.scene_list.has(scene_name):
-		scene_path = GlobalVariables.scene_list.get(scene_name)
+func load_saved_scene(scene_state: GlobalVariables.screen_state) -> void:
+	if GlobalVariables.scene_list.has(scene_state):
+		scene_path = GlobalVariables.scene_list.get(scene_state)
 		
 		var new_load_screen = loading_screen.instantiate()
 		add_child(new_load_screen)
@@ -39,7 +39,7 @@ func load_saved_scene(scene_name: String) -> void:
 
 		start_load()
 	else:
-		print("Error: Cannot Find Scene called ", scene_name)
+		print("Error: Cannot Find Scene with state ", str(scene_state))
 
 func start_load() -> void:
 	var state = ResourceLoader.load_threaded_request(scene_path, "", use_sub_threads)

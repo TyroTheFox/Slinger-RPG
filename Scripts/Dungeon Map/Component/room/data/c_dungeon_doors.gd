@@ -134,6 +134,9 @@ func check_if_attached_to_current_room(current_room_id: int) -> void:
 		
 		if !door_data.has("interaction_point"):
 			return
+		
+		if door_data.interaction_point == null:
+			return
 
 		var is_attached_to_current_room = door_data.room_id_1 == current_room_id or door_data.room_id_2 == current_room_id
 
@@ -148,7 +151,7 @@ func save_data():
 
 	if !SaveManager.check_for_map_data_entry_by_name(base_map_data.name):
 		# Make new entry
-		SaveManager.create_new_map_data_entry(base_map_data.name)
+		SaveManager.create_new_map_data_entry(base_map_data.name, true)
 
 	# Update current data
 	SaveManager.set_map_door_data(base_map_data.name, door_list, door_index_count)

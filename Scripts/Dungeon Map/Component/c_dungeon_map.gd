@@ -53,17 +53,24 @@ func recreate_map_data_from_saved_data():
 	var saved_map_data: R_Map_Data = SaveManager.get_map_data_entry_by_name(map_data_resource.name)
 	var saved_room_grid: Array[Array] = saved_map_data.room_grid
 
-	for x in saved_room_grid.size():
-        for y in saved_room_grid[x].size():
-			var saved_room_grid_sqaure = saved_room_grid_sqaure[x][y]
-
-			if saved_room_grid_sqaure:
-				var new_room_square: C_Room_Square = C_Room_Square.new()
-				new_room_square
-
-	room_grid = saved_map_data.room_grid
 	full_grid_width = saved_map_data.full_grid_width
 	full_grid_height = saved_map_data.full_grid_height
+
+	room_map_component.set_up_values(spacing_x, spacing_z, full_grid_width, full_grid_height)
+
+	room_grid.clear()
+
+	for x in saved_room_grid.size():
+		room_grid.push_back([])
+		for y in saved_room_grid[x].size():
+			var saved_room_grid_sqaure = saved_room_grid[x][y]
+
+			if saved_room_grid_sqaure:
+				var new_room_square = create_room_square(x, y, saved_room_grid_sqaure.colour)
+				new_room_square.set_variables_from_data(saved_room_grid_sqaure)
+				room_grid[x].push_back(new_room_square)
+			else:
+				room_grid[x].push_back(null)
 
 	dungeon_squares_component.restore_data(saved_map_data)
 	dungeon_rooms_component.restore_data(saved_map_data)
@@ -71,6 +78,9 @@ func recreate_map_data_from_saved_data():
 	dungeon_room_effect_component.restore_data(saved_map_data)
 	dungeon_random_encounter_component.restore_data(saved_map_data)
 
+	dungeon_rooms_component.update_room_walls()
+	room_data_updated.emit(room_grid)
+	room_list_updated.emit(dungeon_rooms_component.room_list, dungeon_squares_component.square_list)
 
 func create_map_data_from_base_map_resource():
 	map_data_resource.calculate_room_data()
@@ -151,11 +161,14 @@ func update_encounter_check_values(current_room_id: int):
 
 	dungeon_random_encounter_component.process_room_context_data(room_context_data)
 
+func reset_encounter_die():
+	dungeon_random_encounter_component.reset_encounter_die()
+
 func save_game_data():
 	var map_resource_name: String = map_data_resource.name
 
 	if !SaveManager.check_for_map_data_entry_by_name(map_resource_name):
-		SaveManager.create_new_map_data_entry(map_resource_name)
+		SaveManager.create_new_map_data_entry(map_resource_name, true)
 
 	SaveManager.set_map_grid_data(map_resource_name, room_grid, full_grid_width, full_grid_height)
 

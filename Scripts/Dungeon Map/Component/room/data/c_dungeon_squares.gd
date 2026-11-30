@@ -16,8 +16,16 @@ func get_square(id: int) -> C_Room_Square:
 
 	if square_index > -1:
 		return square_list[square_index]
-	else:
-		return null
+
+	return null
+
+func get_square_grid_data_component(id: int) -> C_Grid_Room:
+	var found_square = get_square(id)
+
+	if found_square != null:
+		return found_square.c_grid_room
+	
+	return null
 
 func update_square_room_id(id: int, new_room_id: int):
 	var square = get_square(id)
@@ -45,6 +53,11 @@ func process_room_adjacency_checks(grid_x: int, grid_y: int, max_x: int, max_y: 
 	var east_cell: C_Grid_Room = null
 	var south_cell: C_Grid_Room = null
 	var west_cell: C_Grid_Room = null
+
+	var north_cell_id: int = -1
+	var east_cell_id: int = -1
+	var south_cell_id: int = -1
+	var west_cell_id: int = -1
 	
 	var north_coord = grid_y - 1
 	var east_coord = grid_x + 1
@@ -56,23 +69,34 @@ func process_room_adjacency_checks(grid_x: int, grid_y: int, max_x: int, max_y: 
 	# North
 	if north_coord >= 0 and room_grid[grid_x][north_coord]:
 		north_cell = room_grid[grid_x][north_coord].c_grid_room
+
+		if north_cell != null:
+			north_cell_id = north_cell.square_id
 	
 	# South
 	if south_coord < max_y and room_grid[grid_x][south_coord]:
 		south_cell = room_grid[grid_x][south_coord].c_grid_room
+
+		if south_cell != null:
+			south_cell_id = south_cell.square_id
 	
 	# East
 	if east_coord < max_x and room_grid[east_coord][grid_y]:
 		east_cell = room_grid[east_coord][grid_y].c_grid_room
-	
+
+		if east_cell != null:
+			east_cell_id = east_cell.square_id	
 	# West
 	if west_coord >= 0 and room_grid[west_coord][grid_y]:
 		west_cell = room_grid[west_coord][grid_y].c_grid_room
+
+		if west_cell != null:
+			west_cell_id = west_cell.square_id
 	
-	current_room_data_component.north_cell = north_cell
-	current_room_data_component.east_cell = east_cell
-	current_room_data_component.south_cell = south_cell
-	current_room_data_component.west_cell = west_cell
+	current_room_data_component.north_cell = north_cell_id
+	current_room_data_component.east_cell = east_cell_id
+	current_room_data_component.south_cell = south_cell_id
+	current_room_data_component.west_cell = west_cell_id
 
 	room_grid[grid_x][grid_y].c_grid_room = current_room_data_component
 
@@ -119,45 +143,41 @@ func register_square_id(room_square: C_Room_Square) -> int:
 		room_square.square_id = square_index_count
 		square_index_count += 1
 
+		room_square.dungeon_squares_component = self
+
 		square_list.push_back(room_square)
 	
 	return room_square.square_id
 
 func restore_data(saved_map_data: R_Map_Data):
-	var room_grid = saved_map_data.room_grid
-	var saved_square_list: Array[int] = saved_map_data.square_list
+	var room_grid = dungeon_map_component.room_grid
+	var saved_square_list: Array[int] = saved_map_data.square_list.duplicate_deep()
 
 	square_index_count = saved_map_data.square_index_count
 
-	for saved_square in saved_square_list:
-		var room_square_x = -1
-		var room_square_y = -1
+	if saved_square_list.is_empty():
+		return
 
-		for x in room_grid.size():
-			for y in room_grid[x].size():
-				if room_grid[x][y].square_id == saved_square:
-					room_square_x = x
-					room_square_y = y
-					break
-			if room_square_x != -1 and room_square_y != -1:
-				break
-		# var new_room_square = C_Room_Square.new()
+	for x in room_grid.size():
+		for y in room_grid[x].size():
+			if !room_grid[x][y]:
+				continue
+			
+			var room_grid_square: C_Room_Square = room_grid[x][y]
 
-		# new_room_square.square_id = saved_square.id
-		# new_room_square.room_id = saved_square.room_id
-		# new_room_square.matching_neighbours = saved_square.matching_neighbours
-		# new_room_square.room_colour = saved_square.colour
-		# new_room_square.c_grid_room = saved_square.grid_room
+			var found_room_square_id_index = saved_square_list.find(room_grid_square.square_id)
 
-		if room_square_x != -1 and room_square_y != -1:
-			square_list.push_back(room_grid[room_square_x][room_square_y])
+			if found_room_square_id_index != -1:
+				saved_square_list.pop_at(found_room_square_id_index)
+				square_list.push_back(room_grid_square)
+				room_grid_square.dungeon_squares_component = self
 
 func save_data():
 	var base_map_data: Map_Data = dungeon_map_component.map_data_resource
 
 	if !SaveManager.check_for_map_data_entry_by_name(base_map_data.name):
 		# Make new entry
-		SaveManager.create_new_map_data_entry(base_map_data.name)
+		SaveManager.create_new_map_data_entry(base_map_data.name, true)
 
 	# Update current data
 	SaveManager.set_map_squares_data(base_map_data.name, square_list, square_index_count)

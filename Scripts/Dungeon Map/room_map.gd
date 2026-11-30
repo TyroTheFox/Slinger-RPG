@@ -44,10 +44,9 @@ func create_room_square(x: int, y: int, colour: GlobalVariables.room_colours) ->
 	
 	new_room.position.x += x_position - grid_offset_x
 	new_room.position.z += z_position - grid_offset_z
-	
-	new_room.c_grid_room.grid_x = x
-	new_room.c_grid_room.grid_y = y
-	new_room.c_grid_room.grid_z = 0
+
+	new_room.set_grid_xy(Vector2i(x, y))
+	new_room.set_grid_z(0)
 	
 	new_room.room_colour = colour
 	

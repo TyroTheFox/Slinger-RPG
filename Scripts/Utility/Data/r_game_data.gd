@@ -6,6 +6,7 @@ class_name R_Game_Data
 @export var first_save_made = false
 
 @export var current_player_character: String = "test"
+@export var current_loaded_map: String = ""
 @export var current_map: String = ""
 
 @export var player_data_list: Dictionary = {}
@@ -28,11 +29,11 @@ func create_player_data(player_name: String, player_character: String):
 	player_data_list.set(player_character, new_player_data)
 
 func get_player_grid_position() -> Vector2i:
-	var current_player_data: R_Player_Data = player_data_list.get(current_player_character)
-	return current_player_data.player_grid_position
+	var current_map_data: R_Map_Data = map_data_list.get(current_loaded_map)
+	return current_map_data.player_grid_position
 
-func set_player_grid_position(new_position: Vector2i):
-	map_data_list.player_grid_position = new_position
+func set_player_grid_position(new_position: Vector2i, map_data_name: String = current_loaded_map):
+	map_data_list.get(map_data_name).player_grid_position = new_position
 
 func get_current_player_character_name() -> String:
 	return current_player_character
@@ -53,7 +54,7 @@ func set_map_grid_data(map_data_name: String, new_room_grid: Array[Array], full_
 	var map_data = get_map_data_entry_by_name(map_data_name)
 
 	if map_data:
-		map_data.room_grid = new_room_grid.duplicate_deep()
+		map_data.process_room_grid(new_room_grid)
 		map_data.full_grid_width = full_grid_width
 		map_data.full_grid_height = full_grid_height
 
@@ -61,6 +62,8 @@ func set_map_squares_data(map_data_name: String, new_square_list: Array[C_Room_S
 	var map_data = get_map_data_entry_by_name(map_data_name)
 
 	if map_data:
+		map_data.square_list.clear()
+		
 		for room_square in new_square_list:
 			map_data.add_room_square_to_room_list(room_square)
 		

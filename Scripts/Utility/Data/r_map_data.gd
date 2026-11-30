@@ -44,21 +44,44 @@ class_name R_Map_Data
 
 @export var npcs_per_encounter: int = 1
 
-func process_room_grid(room_grid: Array[Array]):
-    for x in room_grid.size():
-        room_grid[x].push_back([])
-        for y in room_grid[x].size():
-            var room_grid_square: C_Room_Square = room_grid[x][y]
+func process_room_grid(new_room_grid: Array[Array]):
+    if !room_grid.is_empty():
+        room_grid.clear()
+    
+    room_grid = []
 
-            var new_square_entry = {
-                "id": room_grid_square.square_id,
-                "room_id": room_grid_square.room_id,
-                "matching_neighbours": room_grid_square.matching_neighbours,
-                "colour": room_grid_square.room_colour,
-                "grid_room": room_grid_square.c_grid_room
-            }
+    for x in new_room_grid.size():
+        room_grid.push_back([])
+        for y in new_room_grid[x].size():
+            var room_grid_square: C_Room_Square = new_room_grid[x][y]
 
-            room_grid[x][y].push_back(new_square_entry)
+            if room_grid_square:
+                var new_square_entry = {
+                    "id": room_grid_square.square_id,
+                    "room_id": room_grid_square.room_id,
+                    "matching_neighbours": room_grid_square.matching_neighbours,
+                    "colour": room_grid_square.room_colour,
+                    "grid_room": convert_grid_room_component_to_dictionary(room_grid_square.c_grid_room)
+                }
+
+                room_grid[x].push_back(new_square_entry)
+            else:
+                room_grid[x].push_back(null)
+
+func convert_grid_room_component_to_dictionary(grid_room_component: C_Grid_Room) -> Dictionary:
+    var return_data = {
+        "square_id": grid_room_component.square_id,
+        "grid_position": grid_room_component.grid_position,
+        "neighbour_cells": {
+            "north": grid_room_component.north_cell,
+            "south": grid_room_component.south_cell,
+            "west": grid_room_component.west_cell,
+            "east": grid_room_component.east_cell
+        },
+        "colour": grid_room_component.room_colour
+    }
+
+    return return_data
 
 func add_room_square_to_room_list(new_square: C_Room_Square):
     square_list.push_back(new_square.square_id)

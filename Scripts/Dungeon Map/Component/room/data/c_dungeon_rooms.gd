@@ -54,6 +54,8 @@ func scan_room_grid_for_room_shapes():
 ## Intended to be used to scrawl through a copy of the Room Grid, find a square and discover an entire room through
 ## the neighbouring squares it's detected that match it's colour.
 func scan_pass(room_grid_copy: Array[Array], room_grid: Array[Array]):
+	var dungeon_squares_component = dungeon_map_component.dungeon_squares_component
+
 	var new_room_squares: Array[C_Room_Square] = []
 	var first_room_square: C_Room_Square
 
@@ -75,10 +77,11 @@ func scan_pass(room_grid_copy: Array[Array], room_grid: Array[Array]):
 	
 	# Figure out an entire room just by checking each square for it's neighbours then checking those neighbours too.
 	for new_room_square in new_room_squares:
-		var matching_neighbours = new_room_square.matching_neighbours
+		var matching_neighbours: Array[int] = new_room_square.matching_neighbours
 
-		for matching_neighbour in matching_neighbours:
-			var neighbour_square: C_Room_Square = room_grid[matching_neighbour.grid_x][matching_neighbour.grid_y]
+		for matching_neighbour_id in matching_neighbours:
+			var matching_neighbour = dungeon_squares_component.get_square(matching_neighbour_id)
+			var neighbour_square: C_Room_Square = room_grid[matching_neighbour.get_grid_x()][matching_neighbour.get_grid_y()]
 			var check_is_first_room_square_again: int = neighbour_square.square_id == first_room_square.square_id
 
 			if check_is_first_room_square_again != -1:
@@ -208,6 +211,8 @@ func update_existing_room_data(found_room_index: int, room_square: C_Room_Square
 		room_list[found_room_index].squares.push_back(room_square.square_id)
 
 func search_neighbours_for_room_ids(new_room_squares: Array[C_Room_Square]) -> Array[int]:
+	var dungeon_squares_component = dungeon_map_component.dungeon_squares_component
+
 	var room_grid: Array[Array] = dungeon_map_component.room_grid
 
 	# Check Neighbours for Room ID
@@ -216,8 +221,10 @@ func search_neighbours_for_room_ids(new_room_squares: Array[C_Room_Square]) -> A
 	for room_square in new_room_squares:
 		var matching_neighbours = room_square.matching_neighbours
 
-		for neighbour_grid_square in matching_neighbours:
-			var neighbour_square: C_Room_Square = room_grid[neighbour_grid_square.grid_x][neighbour_grid_square.grid_y]
+		for neighbour_grid_square_id in matching_neighbours:
+			var neighbour_grid_square = dungeon_squares_component.get_square(neighbour_grid_square_id)
+			var neighbour_square: C_Room_Square = room_grid[neighbour_grid_square.get_grid_x()][neighbour_grid_square.get_grid_y()]
+
 			# If Neighbour has a Room ID and matches colour, set that as the Room ID
 			if neighbour_square.room_id > -1:
 				neighbour_room_ids.push_back(neighbour_square.room_id)
@@ -335,7 +342,6 @@ func find_room_data_from_grid_position(grid_position: Vector2i) -> Dictionary:
 	var return_data = { "id": -1 }
 	var considered_room_square: C_Room_Square = room_grid[grid_position.x][grid_position.y]
 	var room_index = get_room_data_index_by_id(considered_room_square.room_id)
-	# var room_index = room_list.find_custom(func(room_data: Dictionary): return considered_room_square.room_id == room_data.id)
 
 	if considered_room_square and room_list[room_index]:
 		return_data = room_list[room_index]
@@ -382,7 +388,7 @@ func save_data():
 
 	if !SaveManager.check_for_map_data_entry_by_name(base_map_data.name):
 		# Make new entry
-		SaveManager.create_new_map_data_entry(base_map_data.name)
+		SaveManager.create_new_map_data_entry(base_map_data.name, true)
 
 	# Update current data
 	SaveManager.set_map_room_data(base_map_data.name, room_list, room_index_count)

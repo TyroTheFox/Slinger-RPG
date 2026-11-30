@@ -1,9 +1,17 @@
-res://Scenes/Game Scene/Dungeon Map/dungeon_map_scene.tscn
-res://Scripts/Dungeon Map/Component/c_dungeon_map.gd
-res://Scripts/Dungeon Map/Component/room/data/c_dungeon_doors.gd
-res://Scripts/Dungeon Map/Component/room/data/c_dungeon_room_effect.gd
-res://Scripts/Dungeon Map/Component/room/data/c_dungeon_random_encounter.gd
-res://Scripts/Utility/save_manager.gd
-res://Scripts/Utility/Data/r_game_data.gd
-res://Scripts/Dungeon Map/dungeon_map_scene.gd
+res://Scenes/Game Scene/Dungeon Map/GUI/test_rooms.tscn
 res://Scripts/Utility/Data/r_map_data.gd
+res://Scripts/Dungeon Map/Component/room/c_room_square.gd
+res://Scripts/Dungeon Map/Component/room/data/c_grid_room.gd
+res://Scripts/Dungeon Map/Component/room/data/c_dungeon_squares.gd
+res://Scripts/Utility/Data/r_game_data.gd
+res://Scripts/global_variables.gd
+res://Scripts/Utility/scene_manager.gd
+res://Scripts/game_over_scene.gd
+res://Scripts/Dungeon Map/dungeon_map_scene.gd
+res://Scripts/Menus/main_menu_scene.gd
+res://Scenes/Game Scene/Dungeon Map/dungeon_map_scene.tscn
+res://Scripts/Utility/game_manager.gd
+res://Scripts/Battle Scene/battle_scene.gd
+res://Scripts/Dungeon Map/Component/c_dungeon_map.gd
+res://Scenes/main_menu.tscn
+res://Scripts/Dungeon Map/Component/room/data/c_dungeon_doors.gd

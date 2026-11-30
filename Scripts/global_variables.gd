@@ -6,16 +6,19 @@ enum room_colours {NULL = 0, RED = 1, BLUE = 2, GREEN = 3}
 enum cardinal_direction {NORTH, SOUTH, EAST, WEST}
 enum card_type {NONE, ROOM_SHAPE, ROOM_CONTEXT}
 
+enum screen_state { LOADING, MAIN_MENU, BATTLE, DUNGEON_MAP, GAME_OVER }
+
 var save_file_path: String = "res://Data/Save_Files/"
 
 var standard_battle_scene: String = "battle_scene"
+var standard_map_scene: String = "dungeon_map"
 
 var scene_list: Dictionary = {
-	"loading_screen": "uid://ctgaweu03c52w",
-	"main_menu": "uid://d34vae1phmym1",
-	"battle_scene": "uid://yxlb8lulst2t",
-	"dungeon_map": "uid://b3pleediwacwn",
-	"game_over": "uid://cmxvge7nkpy0v"
+	screen_state.LOADING: "uid://ctgaweu03c52w",
+	screen_state.MAIN_MENU: "uid://d34vae1phmym1",
+	screen_state.BATTLE: "uid://yxlb8lulst2t",
+	screen_state.DUNGEON_MAP: "uid://b3pleediwacwn",
+	screen_state.GAME_OVER: "uid://cmxvge7nkpy0v"
 }
 
 var map_scene_list: Dictionary = {

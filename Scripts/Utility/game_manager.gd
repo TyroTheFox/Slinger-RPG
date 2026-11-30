@@ -25,6 +25,24 @@ func set_current_encounter_data(npcs: Array[String] = [], reward_room_card_ids: 
 		}
 	}
 
+func go_to_main_menu_scene():
+	SceneManager.load_saved_scene(GlobalVariables.screen_state.MAIN_MENU)
+
+func go_to_battle_scene():
+	SceneManager.load_saved_scene(GlobalVariables.screen_state.BATTLE)
+
+func go_to_map_scene(reset_encounter_die: bool = false):
+	if !current_encounter.is_empty():
+		grant_player_encounter_reward()
+		
+	SceneManager.load_saved_scene(GlobalVariables.screen_state.DUNGEON_MAP)
+
+	if reset_encounter_die:
+		get_tree().call_group("Exploration_Scene", "reset_encounter_die")
+
+func go_to_game_over_scene():
+	SceneManager.load_saved_scene(GlobalVariables.screen_state.GAME_OVER)
+
 func grant_player_encounter_reward():
 	var player_data = SaveManager.get_current_player_data_resource()
 

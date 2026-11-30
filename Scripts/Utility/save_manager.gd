@@ -40,8 +40,11 @@ func set_current_map(map_name: String):
 func get_current_map() -> String:
 	return game_data.current_map
 
-func create_new_map_data_entry(map_data_name: String):
+func create_new_map_data_entry(map_data_name: String, set_as_current_loaded_map: bool = false):
 	game_data.create_map_data(map_data_name)
+
+	if set_as_current_loaded_map:
+		game_data.current_loaded_map = map_data_name
 
 func get_map_data_dictionary() -> Dictionary:
 	return game_data.map_data_list

@@ -190,7 +190,7 @@ func save_data():
 
 	if !SaveManager.check_for_map_data_entry_by_name(base_map_data.name):
 		# Make new entry
-		SaveManager.create_new_map_data_entry(base_map_data.name)
+		SaveManager.create_new_map_data_entry(base_map_data.name, true)
 
 	# Update current data
 	SaveManager.set_map_random_encounter_data(base_map_data.name, 

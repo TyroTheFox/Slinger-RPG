@@ -57,6 +57,7 @@ func find_square_matching_coords(square_id: int, current_position: Vector2i):
 
 	if square_index > -1:
 		var found_square = square_list[square_index]
-		return found_square.c_grid_room.grid_x == current_position.x and found_square.c_grid_room.grid_y == current_position.y
+		var found_square_position = found_square.get_grid_xy()
+		return found_square_position.x == current_position.x and found_square_position.y == current_position.y
 	else:
 		return false

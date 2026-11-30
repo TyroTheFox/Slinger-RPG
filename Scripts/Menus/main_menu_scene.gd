@@ -1,7 +1,7 @@
 extends Control
 class_name Main_Menu_Scene
 
-@export var initial_game_scene: String = ""
+@export var initial_game_scene: GlobalVariables.screen_state = GlobalVariables.screen_state.DUNGEON_MAP
 
 @onready var main_menu_screen: Control = %main_menu_screen
 @onready var create_new_game_screen: Control = %create_new_game_screen

@@ -62,5 +62,4 @@ func update_player_position_data(current_room_id: int):
 
 func start_battle_encounter():
 	get_tree().call_group("Exploration_Scene", "save_game_data")
-	
-	SceneManager.load_saved_scene(GlobalVariables.standard_battle_scene)
+	GameManager.go_to_battle_scene()

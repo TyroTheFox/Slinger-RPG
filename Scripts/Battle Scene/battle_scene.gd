@@ -5,6 +5,8 @@ class_name Battle_Scene
 @export var game_over_scene: String
 @export var dungeon_map_scene: String
 
+@export var reset_encounter_die_on_victory: bool = true
+
 @onready var c_player_loader: C_Player_Loader = $C_Player_Loader
 @onready var c_npc_loader: Node = $C_NPC_Loader
 
@@ -54,13 +56,8 @@ func reset_available_spawn_points():
 	unused_player_spawn_points = player_spawn_points.duplicate()
 	unused_enemy_spawn_points = enemy_spawn_points.duplicate()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
-
 func _on_player_dead():
-	SceneManager.load_saved_scene(game_over_scene)
+	GameManager.go_to_game_over_scene()
 
 func _on_npc_dead():
-	GameManager.grant_player_encounter_reward()
-	SceneManager.load_saved_scene(dungeon_map_scene)
+	GameManager.go_to_map_scene(reset_encounter_die_on_victory)
