@@ -50,7 +50,10 @@ func find_and_load_game_saves():
 		new_button.text = just_player_name
 
 		save_container.add_child(new_button)
-		new_button.pressed.connect(func(): SaveManager.load_data(file_name))
+		new_button.pressed.connect(func(): 
+			SaveManager.load_data(file_name)
+			GameManager.go_to_map_scene()
+		)
 
 func clear_save_container():
 	for child in save_container.get_children():

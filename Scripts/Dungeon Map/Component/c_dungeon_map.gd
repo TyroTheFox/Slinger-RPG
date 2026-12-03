@@ -194,3 +194,5 @@ func save_game_data():
 	dungeon_doors_component.save_data()
 	dungeon_room_effect_component.save_data()
 	dungeon_random_encounter_component.save_data()
+
+	SaveManager.save_data()
