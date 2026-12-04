@@ -5,7 +5,9 @@ var player_map_avatar_component: C_Player_Map_Avatar = null
 
 var room_grid: Array[Array] = []
 
-var room_list: Array[Dictionary] = []
+var room_database_resource: R_Dictionary_Database
+
+# var room_list: Array[Dictionary] = []
 var square_list: Array[C_Room_Square] = []
 
 func check_for_valid_navigation(current_position: Vector2i, target_position: Vector2i) -> bool:
@@ -43,7 +45,13 @@ func get_room_position_is_in(grid_position: Vector2i) -> Dictionary:
 		"id": -1
 	}
 
-	for room_data in room_list:
+	if !room_database_resource:
+		return found_room_data
+
+	if room_database_resource.entry_count() < 0:
+		return found_room_data
+
+	for room_data in room_database_resource.data:
 		var found_index = room_data.squares.find_custom(find_square_matching_coords.bind(grid_position))
 
 		if found_index > -1:

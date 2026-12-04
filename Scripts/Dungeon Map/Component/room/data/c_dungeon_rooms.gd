@@ -5,13 +5,15 @@ signal room_context_updated(room_data: Dictionary)
 
 var dungeon_map_component: C_Dungeon_Map = null
 
-var room_list: Array[Dictionary] = []
-var room_index_count: int = 0
+var database_resource: R_Dictionary_Database
+
+# var room_list: Array[Dictionary] = []
+# var room_index_count: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	CrabbyConsole.add_custom_command("print_room_list", func(): print(room_list))
-	CrabbyConsole.add_custom_command("print_room_count", func(): print(room_list.size()))
+	CrabbyConsole.add_custom_command("print_room_list", func(): print(database_resource.data))
+	CrabbyConsole.add_custom_command("print_room_count", func(): print(database_resource.entry_count()))
 	CrabbyConsole.add_custom_command("print_current_room_context", func(): 
 		var current_player_position = SaveManager.get_player_grid_position()
 		var current_room_data: Dictionary = find_room_data_from_grid_position(current_player_position)
@@ -22,16 +24,21 @@ func _ready() -> void:
 			print("No Context Applied")
 	)
 
-func get_room_data_by_id(id: int) -> Dictionary:
-	var room_data_index = get_room_data_index_by_id(id)
+	database_resource = R_Dictionary_Database.new()
 
-	if room_data_index != -1:
-		return room_list[room_data_index]
-	else:
-		return {}
+func get_room_data_by_id(id: int) -> Dictionary:
+	return database_resource.get_data_by_id(id)
+
+	# var room_data_index = get_room_data_index_by_id(id)
+
+	# if room_data_index != -1:
+	# 	return room_list[room_data_index]
+	# else:
+	# 	return {}
 
 func get_room_data_index_by_id(id: int) -> int:
-	return room_list.find_custom(func(entry: Dictionary): return entry.id == id)
+	return database_resource.get_data_index_by_id(id)
+	# return room_list.find_custom(func(entry: Dictionary): return entry.id == id)
 
 func update_room_walls():
 	var room_grid: Array[Array] = dungeon_map_component.room_grid
@@ -102,6 +109,7 @@ func scan_pass(room_grid_copy: Array[Array], room_grid: Array[Array]):
 		scan_pass(room_grid_copy, room_grid)
 
 func register_shapes_to_room_id(new_room_squares: Array[C_Room_Square]):
+	var current_id_count = database_resource.id_count
 	var neighbour_room_ids = search_neighbours_for_room_ids(new_room_squares)
 	neighbour_room_ids.sort()
 
@@ -113,11 +121,14 @@ func register_shapes_to_room_id(new_room_squares: Array[C_Room_Square]):
 			merge_rooms_together(neighbour_room_ids)
 	else:
 		for room_square in new_room_squares:
-			room_square.room_id = room_index_count
-		room_index_count += 1
+			room_square.room_id = current_id_count
+			# room_square.room_id = room_index_count
+		current_id_count += 1
+		# room_index_count += 1
 
 	for room_square in new_room_squares:
-		var found_room_index = room_list.find_custom(func(entry: Dictionary): return entry.id == room_square.room_id)
+		var found_room_index = database_resource.get_data_index_by_id(room_square.room_id)
+		# var found_room_index = room_list.find_custom(func(entry: Dictionary): return entry.id == room_square.room_id)
 
 		if found_room_index == -1:
 			create_new_room_data(room_square)
@@ -131,15 +142,19 @@ func merge_rooms_together(neighbour_room_ids: Array[int]):
 	# The neighbour IDs are sorted so the lowest, and oldest relevant ID is first
 	# Default to this when merging rooms to avoid conflicts
 	var oldest_id = neighbour_room_ids.pop_at(0)
-	var oldest_room_index = room_list.find_custom(func(room_data: Dictionary): return oldest_id == room_data.id)
+	var oldest_room_index = database_resource.get_data_index_by_id(oldest_id)
+	# var oldest_room_index = room_list.find_custom(func(room_data: Dictionary): return oldest_id == room_data.id)
+	
 	# Remove any instances of the Oldest ID from the list to ensure we don't accidentally delete that room entry
 	neighbour_room_ids = neighbour_room_ids.filter(func(room_id): return room_id != oldest_id)
 
 	for room_id in neighbour_room_ids:
-		var room_index = room_list.find_custom(func(room_entry: Dictionary): return room_id == room_entry.id)
+		var room_data = database_resource.get_data_by_id(room_id) 
+		# var room_index = room_list.find_custom(func(room_entry: Dictionary): return room_id == room_entry.id)
 
-		if room_index != -1:
-			var room_data: Dictionary = room_list[room_index]
+		if room_data.id != -1:
+		# if room_index != -1:
+		# 	var room_data: Dictionary = room_list[room_index]
 
 			# Convert all squares Room ID to the newly merged Oldest Room ID
 			for room_sqaure_id in room_data.squares:
@@ -150,8 +165,9 @@ func merge_rooms_together(neighbour_room_ids: Array[int]):
 					update_existing_room_data(oldest_room_index, room_square)
 			
 			dungeon_doors_component.update_doors_with_new_room_id(room_data.id, oldest_id)
-
-			room_list.pop_at(room_index)
+			
+			database_resource.remove_entry_by_id(room_data.id)
+			# room_list.pop_at(room_index)
 
 func create_new_room_data(room_square: C_Room_Square):
 	# Room doesn't exist so make new room
@@ -168,14 +184,15 @@ func create_new_room_data(room_square: C_Room_Square):
 		"y": room_square.get_grid_y()
 	}
 
-	room_list.push_back(new_room_data)
+	database_resource.add_entry(new_room_data)
+	# room_list.push_back(new_room_data)
 
 func update_existing_room_data(found_room_index: int, room_square: C_Room_Square):
 	var dungeon_squares_component: C_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
 	var square_list: Array[C_Room_Square] = dungeon_squares_component.square_list
 
 	# Room does exist, check if already registered
-	var room_data = room_list[found_room_index]
+	var room_data = database_resource.data[found_room_index]
 	var check_if_registered = room_data.squares.find(room_square.square_id)
 
 	if check_if_registered == -1:
@@ -202,13 +219,13 @@ func update_existing_room_data(found_room_index: int, room_square: C_Room_Square
 		var new_width = largest_x - smallest_x + 1
 		var new_height = largest_y - smallest_y + 1
 
-		room_list[found_room_index].width = new_width
-		room_list[found_room_index].height = new_height
+		database_resource.data[found_room_index].width = new_width
+		database_resource.data[found_room_index].height = new_height
 
-		room_list[found_room_index].x = smallest_x
-		room_list[found_room_index].y = smallest_y
+		database_resource.data[found_room_index].x = smallest_x
+		database_resource.data[found_room_index].y = smallest_y
 
-		room_list[found_room_index].squares.push_back(room_square.square_id)
+		database_resource.data[found_room_index].squares.push_back(room_square.square_id)
 
 func search_neighbours_for_room_ids(new_room_squares: Array[C_Room_Square]) -> Array[int]:
 	var dungeon_squares_component = dungeon_map_component.dungeon_squares_component
@@ -232,11 +249,16 @@ func search_neighbours_for_room_ids(new_room_squares: Array[C_Room_Square]) -> A
 	return neighbour_room_ids
 
 func all_traversable_rooms_ordered_by_distance_to_room(new_room_id: int) -> Array:
-	var new_room_index = room_list.find_custom(func(entry: Dictionary): return entry.id == new_room_id)
-	var new_room_data = room_list[new_room_index]
+	# var new_room_index = room_list.find_custom(func(entry: Dictionary): return entry.id == new_room_id)
+	# var new_room_data = room_list[new_room_index]
+
+	var new_room_index = database_resource.get_data_index_by_id(new_room_id)
+	var new_room_data = database_resource.get_data_by_id(new_room_id)
 	var new_room_corner_position = Vector2i(new_room_data.x, new_room_data.y)
 
-	var room_list_copy = room_list.duplicate()
+	# var room_list_copy = room_list.duplicate()
+	
+	var room_list_copy = database_resource.get_data_copy()
 	room_list_copy.remove_at(new_room_index)
 
 	room_list_copy.sort_custom(sort_by_distance_to_position.bind(new_room_corner_position))
@@ -297,8 +319,11 @@ func check_shortest_distance_between_room_squares(room_id_1: int, room_id_2: int
 
 	var return_data = { "id_1": -1, "id_2": -1}
 
-	var room_1_data = room_list[room_id_1]
-	var room_2_data = room_list[room_id_2]
+	# var room_1_data = room_list[room_id_1]
+	# var room_2_data = room_list[room_id_2]
+
+	var room_1_data = database_resource.get_data_by_id(room_id_1)
+	var room_2_data = database_resource.get_data_by_id(room_id_2)
 
 	var room_1_first_square_position = square_list[room_1_data.squares[0]].get_grid_xy()
 	var room_2_first_square_position = square_list[room_2_data.squares[0]].get_grid_xy()
@@ -334,7 +359,9 @@ func update_room_as_traversable_by_grid_position(grid_position: Vector2i):
 	if considered_room_square_data.id != -1 and not considered_room_square_data.traversable:
 		var room_index = get_room_data_index_by_id(considered_room_square_data.id)
 		# var room_index = room_list.find_custom(func(room_data: Dictionary): return considered_room_square_data.id == room_data.id)
-		room_list[room_index].traversable = true
+		
+		if room_index != -1:
+			database_resource.data[room_index].traversable = true
 
 func find_room_data_from_grid_position(grid_position: Vector2i) -> Dictionary:
 	var room_grid: Array[Array] = dungeon_map_component.room_grid
@@ -347,8 +374,8 @@ func find_room_data_from_grid_position(grid_position: Vector2i) -> Dictionary:
 	
 	var room_index = get_room_data_index_by_id(considered_room_square.room_id)
 
-	if considered_room_square and room_list[room_index]:
-		return_data = room_list[room_index]
+	if considered_room_square and database_resource.data[room_index]:
+		return_data = database_resource.data[room_index]
 	
 	return return_data
 
@@ -378,14 +405,17 @@ func apply_room_context_card_effect(context_card_data: Dictionary, current_door_
 
 	var context: Dictionary = dungeon_room_effect_component.create_room_context(room_id_to_apply_context_to, context_card_data.name, current_door_data.id)
 
-	room_list[room_index].set("context_id", context.id)
+	# room_list[room_index].set("context_id", context.id)
+	database_resource.data[room_index].set("context_id", context.id)
 
-	room_context_updated.emit(room_list[room_index])
+	# room_context_updated.emit(room_list[room_index])
+	room_context_updated.emit(database_resource.data[room_index])
 
 func restore_data(saved_map_data: R_Map_Data):
-	room_list = saved_map_data.room_list
+	database_resource.restore_data(saved_map_data.room_list, saved_map_data.room_index_count)
+	# room_list = saved_map_data.room_list
 
-	room_index_count = saved_map_data.room_index_count
+	# room_index_count = saved_map_data.room_index_count
 
 func save_data():
 	var base_map_data: Map_Data = dungeon_map_component.map_data_resource
@@ -395,4 +425,4 @@ func save_data():
 		SaveManager.create_new_map_data_entry(base_map_data.name, true)
 
 	# Update current data
-	SaveManager.set_map_room_data(base_map_data.name, room_list, room_index_count)
+	SaveManager.set_map_room_data(base_map_data.name, database_resource.data, database_resource.id_count)

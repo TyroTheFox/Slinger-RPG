@@ -27,8 +27,9 @@ func change_current_camera_state(new_state: bool):
 func set_room_grid(_room_grid: Array[Array]):
 	avatar_grid_navigation_component.room_grid = _room_grid
 
-func set_room_list(_room_list: Array[Dictionary], _square_list: Array[C_Room_Square]):
-	avatar_grid_navigation_component.room_list = _room_list
+func set_room_list(room_database_resource: R_Dictionary_Database, _square_list: Array[C_Room_Square]):
+	# avatar_grid_navigation_component.room_list = _room_list
+	avatar_grid_navigation_component.room_database_resource = room_database_resource
 	avatar_grid_navigation_component.square_list = _square_list
 
 func set_grid_position(new_position: Vector2i, save_new_position: bool = true):

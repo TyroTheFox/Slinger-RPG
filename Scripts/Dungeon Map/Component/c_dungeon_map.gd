@@ -2,7 +2,7 @@ extends Node
 class_name C_Dungeon_Map
 
 signal room_data_updated(room_grid: Array[Array])
-signal room_list_updated(room_list: Array[Dictionary], square_list: Array[C_Room_Square])
+signal room_list_updated(room_database: R_Dictionary_Database, square_list: Array[C_Room_Square])
 
 @export var map_data_resource: Map_Data
 @export var spacing_x: float = 1.0
@@ -37,7 +37,10 @@ func _ready() -> void:
 	# save_game_data()
 
 func get_room_list() -> Array[Dictionary]:
-	return dungeon_rooms_component.room_list
+	return dungeon_rooms_component.database_resource.data
+
+func get_room_database() -> R_Dictionary_Database:
+	return dungeon_rooms_component.database_resource
 
 func get_squares_list() -> Array[C_Room_Square]:
 	return dungeon_squares_component.square_list
@@ -80,7 +83,7 @@ func recreate_map_data_from_saved_data():
 	dungeon_rooms_component.update_room_walls()
 	
 	room_data_updated.emit(room_grid)
-	room_list_updated.emit(dungeon_rooms_component.room_list, dungeon_squares_component.square_list)
+	room_list_updated.emit(dungeon_rooms_component.database_resource.data, dungeon_squares_component.square_list)
 	
 	dungeon_doors_component.update_squares_with_doors()
 	dungeon_doors_component.check_if_attached_to_current_room()
@@ -108,7 +111,7 @@ func create_map_data_from_base_map_resource():
 	update_room_squares()
 	dungeon_rooms_component.scan_room_grid_for_room_shapes()
 	room_data_updated.emit(room_grid)
-	room_list_updated.emit(dungeon_rooms_component.room_list, dungeon_squares_component.square_list)
+	room_list_updated.emit(dungeon_rooms_component.database_resource.data, dungeon_squares_component.square_list)
 
 	save_game_data()
 

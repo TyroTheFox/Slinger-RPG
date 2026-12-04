@@ -106,7 +106,8 @@ func check_choice_position_is_not_covering_existing_rooms(choice_position: Vecto
 func check_choice_position_is_adjacent_to_a_traversable_room(choice_position: Vector2i, square_position_list: Array[Vector2i]):
 	var valid_square_found: bool = false
 	var dungeon_map_grid = explortation_gui_controller.map_data_node.room_grid
-	var room_list: Array[Dictionary] = explortation_gui_controller.map_data_node.get_room_list()
+	# var room_list: Array[Dictionary] = explortation_gui_controller.map_data_node.get_room_list()
+	var room_database: R_Dictionary_Database = explortation_gui_controller.map_data_node.get_room_database()
 
 	for square_position in square_position_list:
 		var square_x: int = choice_position.x + square_position.x
@@ -136,10 +137,12 @@ func check_choice_position_is_adjacent_to_a_traversable_room(choice_position: Ve
 
 		for room_square in neighbouring_room_squares:
 			if room_square and room_square.room_id > -1:
-				var room_index = room_list.find_custom(func(entry: Dictionary): return entry.id == room_square.room_id)
+				var room_index = room_database.get_data_index_by_id(room_square.room_id)
+				# var room_index = room_list.find_custom(func(entry: Dictionary): return entry.id == room_square.room_id)
 
 				if room_index != -1:
-					var room_data = room_list[room_index]
+					# var room_data = room_list[room_index]
+					var room_data = room_database.data[room_index]
 
 					if room_data.traversable:
 						valid_square_found = true

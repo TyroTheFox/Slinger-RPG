@@ -1,0 +1,335 @@
+[gd_resource type="Resource" script_class="R_Game_Data" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Utility/Data/r_player_data.gd" id="1_ef4qg"]
+[ext_resource type="Script" path="res://Scripts/Utility/Data/r_map_data.gd" id="1_h7t14"]
+[ext_resource type="Script" path="res://Scripts/Utility/Data/r_game_data.gd" id="2_h7t14"]
+
+[sub_resource type="Resource" id="Resource_rpxn3"]
+script = ExtResource("1_h7t14")
+name = "test_map"
+room_grid = Array[Array]([[null, null, null, null, {
+"colour": 2,
+"grid_room": {
+"colour": 2,
+"grid_position": Vector3i(0, 4, 0),
+"neighbour_cells": {
+"east": -1,
+"north": -1,
+"south": 1,
+"west": -1
+},
+"square_id": 0
+},
+"id": 0,
+"matching_neighbours": Array[int]([1]),
+"room_id": 0
+}, {
+"colour": 2,
+"grid_room": {
+"colour": 2,
+"grid_position": Vector3i(0, 5, 0),
+"neighbour_cells": {
+"east": -1,
+"north": 0,
+"south": 2,
+"west": -1
+},
+"square_id": 1
+},
+"id": 1,
+"matching_neighbours": Array[int]([0, 2]),
+"room_id": 0
+}, {
+"colour": 2,
+"grid_room": {
+"colour": 2,
+"grid_position": Vector3i(0, 6, 0),
+"neighbour_cells": {
+"east": -1,
+"north": 1,
+"south": 3,
+"west": -1
+},
+"square_id": 2
+},
+"id": 2,
+"matching_neighbours": Array[int]([1, 3]),
+"room_id": 0
+}, {
+"colour": 2,
+"grid_room": {
+"colour": 2,
+"grid_position": Vector3i(0, 7, 0),
+"neighbour_cells": {
+"east": -1,
+"north": 2,
+"south": -1,
+"west": -1
+},
+"square_id": 3
+},
+"id": 3,
+"matching_neighbours": Array[int]([2]),
+"room_id": 0
+}, null, null], [null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null], [{
+"colour": 1,
+"grid_room": {
+"colour": 1,
+"grid_position": Vector3i(4, 0, 0),
+"neighbour_cells": {
+"east": 6,
+"north": -1,
+"south": 5,
+"west": -1
+},
+"square_id": 4
+},
+"id": 4,
+"matching_neighbours": Array[int]([5, 6]),
+"room_id": 1
+}, {
+"colour": 1,
+"grid_room": {
+"colour": 1,
+"grid_position": Vector3i(4, 1, 0),
+"neighbour_cells": {
+"east": 7,
+"north": 4,
+"south": -1,
+"west": -1
+},
+"square_id": 5
+},
+"id": 5,
+"matching_neighbours": Array[int]([4, 7]),
+"room_id": 1
+}, null, null, null, null, null, null, null, null], [{
+"colour": 1,
+"grid_room": {
+"colour": 1,
+"grid_position": Vector3i(5, 0, 0),
+"neighbour_cells": {
+"east": -1,
+"north": -1,
+"south": 7,
+"west": 4
+},
+"square_id": 6
+},
+"id": 6,
+"matching_neighbours": Array[int]([7, 4]),
+"room_id": 1
+}, {
+"colour": 1,
+"grid_room": {
+"colour": 1,
+"grid_position": Vector3i(5, 1, 0),
+"neighbour_cells": {
+"east": -1,
+"north": 6,
+"south": -1,
+"west": 5
+},
+"square_id": 7
+},
+"id": 7,
+"matching_neighbours": Array[int]([6, 5]),
+"room_id": 1
+}, null, null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null, null], [null, {
+"colour": 3,
+"grid_room": {
+"colour": 3,
+"grid_position": Vector3i(7, 1, 0),
+"neighbour_cells": {
+"east": 10,
+"north": -1,
+"south": 9,
+"west": -1
+},
+"square_id": 8
+},
+"id": 8,
+"matching_neighbours": Array[int]([9, 10]),
+"room_id": 2
+}, {
+"colour": 3,
+"grid_room": {
+"colour": 3,
+"grid_position": Vector3i(7, 2, 0),
+"neighbour_cells": {
+"east": 11,
+"north": 8,
+"south": -1,
+"west": -1
+},
+"square_id": 9
+},
+"id": 9,
+"matching_neighbours": Array[int]([8, 11]),
+"room_id": 2
+}, null, null, null, null, null, null, null], [null, {
+"colour": 3,
+"grid_room": {
+"colour": 3,
+"grid_position": Vector3i(8, 1, 0),
+"neighbour_cells": {
+"east": -1,
+"north": -1,
+"south": 11,
+"west": 8
+},
+"square_id": 10
+},
+"id": 10,
+"matching_neighbours": Array[int]([11, 8]),
+"room_id": 2
+}, {
+"colour": 3,
+"grid_room": {
+"colour": 3,
+"grid_position": Vector3i(8, 2, 0),
+"neighbour_cells": {
+"east": -1,
+"north": 10,
+"south": -1,
+"west": 9
+},
+"square_id": 11
+},
+"id": 11,
+"matching_neighbours": Array[int]([10, 9]),
+"room_id": 2
+}, null, null, null, null, {
+"colour": 1,
+"grid_room": {
+"colour": 1,
+"grid_position": Vector3i(8, 7, 0),
+"neighbour_cells": {
+"east": -1,
+"north": -1,
+"south": 13,
+"west": -1
+},
+"square_id": 12
+},
+"id": 12,
+"matching_neighbours": Array[int]([13]),
+"room_id": 3
+}, {
+"colour": 1,
+"grid_room": {
+"colour": 1,
+"grid_position": Vector3i(8, 8, 0),
+"neighbour_cells": {
+"east": -1,
+"north": 12,
+"south": -1,
+"west": -1
+},
+"square_id": 13
+},
+"id": 13,
+"matching_neighbours": Array[int]([12]),
+"room_id": 3
+}, null], [null, null, null, null, null, null, null, null, null, null]])
+full_grid_width = 10
+full_grid_height = 10
+square_list = Array[int]([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
+square_index_count = 14
+room_list = Array[Dictionary]([{
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"id": -1
+}, {
+"colour": 2,
+"height": 4,
+"id": 0,
+"squares": [0, 1, 2, 3],
+"traversable": false,
+"width": 1,
+"x": 0,
+"y": 4
+}, {
+"colour": 1,
+"height": 2,
+"id": 1,
+"squares": [4, 5, 6, 7],
+"traversable": false,
+"width": 2,
+"x": 4,
+"y": 0
+}, {
+"colour": 3,
+"height": 2,
+"id": 2,
+"squares": [8, 9, 10, 11],
+"traversable": false,
+"width": 2,
+"x": 7,
+"y": 1
+}, {
+"colour": 1,
+"height": 2,
+"id": 3,
+"squares": [12, 13],
+"traversable": false,
+"width": 1,
+"x": 8,
+"y": 7
+}])
+room_index_count = 4
+current_success_threshold = 4
+current_critical_failure_threshold = 1
+current_rolls_per_encounter_check = 1
+
+[sub_resource type="Resource" id="Resource_h2528"]
+script = ExtResource("1_ef4qg")
+name = "boop"
+
+[resource]
+script = ExtResource("2_h7t14")
+name = "boop"
+current_loaded_map = "test_map"
+current_map = "test_map"
+player_data_list = {
+"test": SubResource("Resource_h2528")
+}
+map_data_list = {
+"test_map": SubResource("Resource_rpxn3")
+}

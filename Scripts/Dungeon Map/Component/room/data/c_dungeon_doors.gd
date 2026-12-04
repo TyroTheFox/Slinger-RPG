@@ -7,21 +7,25 @@ class_name C_Dungeon_Doors
 
 var dungeon_map_component: C_Dungeon_Map = null
 
-var door_list: Array[Dictionary] = []
-var door_index_count: int = 0
+var database_resource: R_Dictionary_Database
 
 var draw_debug = true
 
 func _ready() -> void:
-	CrabbyConsole.add_custom_command("print_door_list", func(): print(door_list))
-	CrabbyConsole.add_custom_command("print_door_count", func(): print(door_list.size()))
+	CrabbyConsole.add_custom_command("print_door_list", func(): print(database_resource.data))
+	CrabbyConsole.add_custom_command("print_door_count", func(): print(database_resource.entry_count()))
 	CrabbyConsole.add_custom_command("draw_door_debug", func(state: String): draw_debug = state == "1")
+
+	database_resource = R_Dictionary_Database.new()
 
 func _process(_delta: float) -> void:
 	if debug_draw and draw_debug:
+		if database_resource.entry_count() == 0:
+			return
+
 		var dungeon_squares_component = dungeon_map_component.dungeon_squares_component
 
-		for door_data in door_list:
+		for door_data in database_resource.get_data_filtered():
 			var square_1: C_Room_Square = dungeon_squares_component.get_square(door_data.square_id_1)
 			var square_2 = dungeon_squares_component.get_square(door_data.square_id_2)
 
@@ -39,18 +43,15 @@ func _process(_delta: float) -> void:
 			)
 
 func create_door_from_ids(room_id_1: int, square_id_1: int, room_id_2: int, square_2_id: int):
-	door_list.push_back({
-		"id": door_index_count,
+	database_resource.create_entry({
 		"room_id_1": room_id_1,
 		"square_id_1": square_id_1,
 		"room_id_2": room_id_2,
 		"square_id_2": square_2_id
 	})
 
-	door_index_count += 1
-
 func get_doors_with_room_id(room_id: int) -> Array[Dictionary]:
-	var return_data = door_list.filter(func(door_entry: Dictionary): return door_entry.room_id_1 == room_id or door_entry.room_id_2 == room_id)
+	var return_data = database_resource.data.filter(func(door_entry: Dictionary): return door_entry.room_id_1 == room_id or door_entry.room_id_2 == room_id)
 
 	return return_data
 
@@ -92,7 +93,9 @@ func add_door(grid_position: Vector2i):
 			continue
 
 func check_rooms_already_have_door(room_id_1: int, room_id_2: int):
-	var found_index = door_list.find_custom(func(entry): return (entry.room_id_1 == room_id_1 and entry.room_id_2 == room_id_2) or (entry.room_id_1 == room_id_2 and entry.room_id_2 == room_id_1))
+	var found_index = database_resource.get_data_filtered().find_custom(func(entry): 
+		return (entry.room_id_1 == room_id_1 and entry.room_id_2 == room_id_2) or (entry.room_id_1 == room_id_2 and entry.room_id_2 == room_id_1)
+	)
 
 	# If true, door found
 	return found_index != -1
@@ -100,7 +103,7 @@ func check_rooms_already_have_door(room_id_1: int, room_id_2: int):
 func update_squares_with_doors():
 	var dungeon_squares_component: C_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
 
-	for door_data in door_list:
+	for door_data in database_resource.get_data_filtered():
 		dungeon_squares_component.update_door_state(door_data.square_id_1, door_data.square_id_2)
 		if !door_data.has("interaction_point"):
 			create_door_interaction_point(door_data)
@@ -132,7 +135,7 @@ func check_if_attached_to_current_room() -> void:
 	
 	var current_room_id = current_player_room.id
 
-	for door_data in door_list:
+	for door_data in database_resource.data:
 		if door_data.is_empty():
 			return
 		
@@ -147,8 +150,7 @@ func check_if_attached_to_current_room() -> void:
 		door_data.interaction_point.set_gui_space_visibility(is_attached_to_current_room)
 
 func restore_data(saved_map_data: R_Map_Data):
-	door_list = saved_map_data.door_list
-	door_index_count = saved_map_data.door_index_count
+	database_resource.restore_data(saved_map_data.door_list, saved_map_data.door_index_count)
 
 func save_data():
 	var base_map_data: Map_Data = dungeon_map_component.map_data_resource
@@ -158,4 +160,4 @@ func save_data():
 		SaveManager.create_new_map_data_entry(base_map_data.name, true)
 
 	# Update current data
-	SaveManager.set_map_door_data(base_map_data.name, door_list, door_index_count)
+	SaveManager.set_map_door_data(base_map_data.name, database_resource.data, database_resource.id_count)
