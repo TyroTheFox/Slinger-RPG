@@ -3,5 +3,6 @@ class_name Room_Context_Data
 
 @export var id: int = -1
 @export var name: String = ""
-@export var encounter_rate_change: int = 0
-@export var event_rate_change: int = 0
+@export var roll_per_encounter: int = 0
+@export var success_threshold: int = 0
+@export var critical_failure_threshold: int = 0

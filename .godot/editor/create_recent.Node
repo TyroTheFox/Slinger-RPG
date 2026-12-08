@@ -1,3 +1,6 @@
+Marker2D
+Marker3D
+Battle_Character_Spawner
 Button
 HScrollBar
 VScrollBar
@@ -9,6 +12,3 @@ Label
 Node3D
 GridContainer
 ScrollContainer
-FoldableContainer
-Panel
-C_Room_Door_Node

@@ -1,10 +1,14 @@
 extends Node3D
 class_name C_Player_Character
+## Player Controller Component that gives the Player Battle Character it's functionality
 
+## Called when the Character's HP is reduced to 0
 signal dead
 
+## Current Weapon scene used with this character
 var weapon_scene = preload("res://Scenes/Weapons/weapon.tscn")
 
+## The Node the weapon is attached to on the player model
 @export var weapon_hold_point: Node3D
 @export var animation_player: AnimationPlayer
 
@@ -34,10 +38,7 @@ var current_attack_cooldown: float = 0
 ## Defend Movement
 @export var key_bind_defend: String = "ui_select"
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
-
+## Called on every keyboard event to capture inputs
 func _input(event: InputEvent) -> void:
 	if not weapon_instance:
 		return
@@ -69,7 +70,7 @@ func _input(event: InputEvent) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var direction_vector = Input.get_vector(key_bind_left, key_bind_right, key_bind_up, key_bind_down)
+	# var direction_vector = Input.get_vector(key_bind_left, key_bind_right, key_bind_up, key_bind_down)
 	
 	weapon_instance.global_position = (weapon_hold_point as Node3D).global_position
 	weapon_instance.global_rotation = (weapon_hold_point as Node3D).global_rotation
@@ -82,19 +83,23 @@ func _process(delta: float) -> void:
 			current_attack_cooldown = 0
 			on_attack_cooldown = false
 
+## Spawns the Weapon Scene into the Character's Hold Point
 func spawn_weapon() -> void:
 	weapon_instance = weapon_scene.instantiate()
 	weapon_hold_point.add_child(weapon_instance)
 	
 	weapon_instance.holder_animation_player = animation_player
 
+## Called when added to the Node Tree
 func _on_tree_entered() -> void:
 	spawn_weapon()
 
+## Called when the Player deals damage to a Target
 func on_deal_damage(damage_dealt: float):
 	get_tree().call_group("NPC_Character", "on_take_damage", damage_dealt)
 	print("DEAL DAMAGE: ", damage_dealt)
 
+## Called when the Player takes damage
 func on_take_damage(damage_taken: float):
 	var modified_damage = damage_taken
 	
@@ -108,6 +113,7 @@ func on_take_damage(damage_taken: float):
 		
 	print("TAKE DAMAGE: ", modified_damage)
 
+## Called when the Player is declared dead
 func on_dead():
 	animation_player.play("dead")
 	await animation_player.animation_finished

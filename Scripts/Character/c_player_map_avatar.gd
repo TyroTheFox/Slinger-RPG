@@ -1,26 +1,25 @@
 extends Node3D
 class_name C_Player_Map_Avatar
+## Player Component used for handling the Map Avatar Character that moves around the Grid Map
 
 @onready var avatar_grid_movement_component: C_Avatar_Grid_Movement = $c_avatar_grid_movement
 @onready var avatar_grid_navigation_component: C_Avatar_Grid_Navigation = $c_avatar_grid_navigation
+## Camera that follows the player around
 @onready var explore_camera: Node3D = $explore_camera
 
-# Called when the node enters the scene tree for the first time.
+# Called when the node enters the scene tree for the first time. Sets up initial variables.
 func _ready() -> void:
 	CrabbyConsole.add_custom_command("print_current_room", func(): print(get_current_room()))
 
 	avatar_grid_movement_component.player_map_avatar_component = self
 	avatar_grid_navigation_component.player_map_avatar_component = self
 
-func set_up(spacing_x: float, spacing_z: float, full_grid_width: float, full_grid_height: float):
-	avatar_grid_movement_component.spacing_x = spacing_x
-	avatar_grid_movement_component.spacing_z = spacing_z
-	avatar_grid_movement_component.full_grid_width = full_grid_width
-	avatar_grid_movement_component.full_grid_height = full_grid_height
-
+## Sets up important variables to match that of the Grid Map system
+func set_up():
 	avatar_grid_movement_component.stopped.connect(update_ui_event_calls)
 	update_ui_event_calls()
 
+## 
 func change_current_camera_state(new_state: bool):
 	explore_camera.current = new_state
 

@@ -7,8 +7,8 @@ class_name R_Map_Data
 
 @export var room_grid: Array[Array]
 
-@export var full_grid_width = 0
-@export var full_grid_height = 0
+@export var full_grid_width: float = 0.0
+@export var full_grid_height: float = 0.0
 
 # // SQUARES //
 

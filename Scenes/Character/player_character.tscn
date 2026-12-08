@@ -415,24 +415,24 @@ pivot_offset = Vector2(96, 256)
 
 [node name="spawn_points" type="Node2D" parent="damage_numbers" unique_id=1869318853]
 
-[node name="spawn_point_1" type="Node2D" parent="damage_numbers/spawn_points" unique_id=390070291]
+[node name="spawn_point_1" type="Marker2D" parent="damage_numbers/spawn_points" unique_id=1197933620]
 position = Vector2(96, 184)
 
-[node name="spawn_point_2" type="Node2D" parent="damage_numbers/spawn_points" unique_id=2044329846]
+[node name="spawn_point_2" type="Marker2D" parent="damage_numbers/spawn_points" unique_id=1034147812]
 position = Vector2(72, 184)
 
-[node name="spawn_point_3" type="Node2D" parent="damage_numbers/spawn_points" unique_id=1715855939]
+[node name="spawn_point_3" type="Marker2D" parent="damage_numbers/spawn_points" unique_id=263181052]
 position = Vector2(120, 184)
 
 [node name="target_points" type="Node2D" parent="damage_numbers" unique_id=1586846577]
 
-[node name="target_point_1" type="Node2D" parent="damage_numbers/target_points" unique_id=899412860]
+[node name="target_point_1" type="Marker2D" parent="damage_numbers/target_points" unique_id=81283292]
 position = Vector2(96, 32)
 
-[node name="target_point_2" type="Node2D" parent="damage_numbers/target_points" unique_id=464537646]
+[node name="target_point_2" type="Marker2D" parent="damage_numbers/target_points" unique_id=90391114]
 position = Vector2(32, 56)
 
-[node name="target_point_3" type="Node2D" parent="damage_numbers/target_points" unique_id=2108650097]
+[node name="target_point_3" type="Marker2D" parent="damage_numbers/target_points" unique_id=367698919]
 position = Vector2(160, 56)
 
 [connection signal="tree_entered" from="." to="." method="_on_tree_entered"]

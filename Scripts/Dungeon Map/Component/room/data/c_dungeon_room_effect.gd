@@ -31,10 +31,16 @@ func get_contex_data_index_by_room_id(room_id: int) -> int:
 	return database_resource.data.find_custom(func(entry: Dictionary): return entry.get("room_id", -1) == room_id)
 
 func create_room_context(room_id: int, context_effect_id: String, door_id: int) -> Dictionary:
-	var room_context = {}
+	var room_context: Dictionary = {}
 
-	if GlobalVariables.room_context_effect_data.has(context_effect_id):
-		room_context = GlobalVariables.room_context_effect_data.get(context_effect_id)
+	if GlobalVariables.room_context_data.has(context_effect_id):
+		var found_room_context: Room_Context_Data = GlobalVariables.room_context_data.get(context_effect_id)
+
+		room_context = {
+			"roll_per_encounter": found_room_context.roll_per_encounter,
+			"success_threshold": found_room_context.success_threshold,
+			"critical_failure_threshold": found_room_context.critical_failure_threshold
+		}
 
 	var new_context_data: Dictionary = {
 		"room_id": room_id,

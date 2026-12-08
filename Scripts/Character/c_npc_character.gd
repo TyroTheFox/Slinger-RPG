@@ -1,6 +1,8 @@
 extends Node
 class_name C_NPC_Character
+## NPC Controller Component that gives an NPC all it's functionality
 
+## Emitted when the NPC hits 0 HP
 signal dead
 
 @export var enemy_name = "Test"
@@ -12,19 +14,17 @@ signal dead
 @onready var hp_component: C_HP_NPC = $C_HP
 @onready var enemy_stats: GUI_Enemy_Stat_Box = $enemy_stats
 
-# Called when the node enters the scene tree for the first time.
+# Called when the node enters the scene tree for the first time. Sets initial values.
 func _ready() -> void:
 	enemy_stats.set_enemy_name(enemy_name)
 	enemy_stats.set_up(hp_component.hp, hp_component.max_hp)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
-
+## Triggered when the NPC deals damage to a Player
 func on_deal_damage(damage_dealt: float):
 	get_tree().call_group("Player_Character", "on_take_damage", damage_dealt)
 	print("NPC DEAL DAMAGE: ", damage_dealt)
 
+## Triggered when the NPC is dealt damage
 func on_take_damage(damage_taken: float):
 	hp_component.take_damage(damage_taken)
 	
@@ -34,6 +34,7 @@ func on_take_damage(damage_taken: float):
 	
 	print("NPC TAKE DAMAGE: ", damage_taken)
 
+## Called when the Enemy is dead
 func on_dead():
 	beehave_tree.disable()
 	

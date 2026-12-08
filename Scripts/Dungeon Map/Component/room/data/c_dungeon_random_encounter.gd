@@ -1,40 +1,59 @@
 extends Node
 class_name C_Dungeon_Random_Encounter
+## Dungeon Map Random Encounter Component that handles the random encounter system
 
 var dungeon_map_component: C_Dungeon_Map = null
 
+## Initial Starting Encounter Die
 @export var starting_die: DiceRoller.game_die = DiceRoller.game_die.D12
+## Maximum Allowed Encounter Die
 @export var maximum_die: DiceRoller.game_die = DiceRoller.game_die.D12
+## Minimum Allowed Encounter Die
 @export var minimum_die: DiceRoller.game_die = DiceRoller.game_die.D1
 
+## Base Success Threshold, setting what result counts as a Success
 @export var success_threshold: int = 4
+## Base Critical Faliure Threshold, setting what result is a Critical Failure
 @export var critical_failure_threshold: int = 1
+## Base Rolls Per Encounter Check, setting how many times the Component rolls the dice per Encounter Check
 @export var rolls_per_encounter_check: int = 1
 
+## The die used to indicate how many room cards the player is given
 @export var reward_room_card_dice_size: DiceRoller.game_die = DiceRoller.game_die.D6
+## The die used to indicate how many door cards the player is given
 @export var reward_door_card_dice_size: DiceRoller.game_die = DiceRoller.game_die.D4
 
+## Sum of all modifiers applied to the Current Success Threshold value
 var success_threshold_modifier: int = 0
+## Sum of all modifiers applied to the Current Critical Failure Threshold value
 var critical_failure_threshold_modifier: int = 0
+## Sum of all modifiers applied to the Current Rolls Per Encounter Check value
 var rolls_per_encounter_check_modifier: int = 0
 
+## The modified value that indicates the die result that counts as a Success
 var current_success_threshold: int = 0
+## The modified value that indivates the die result that counts as a Critical Success
 var current_critical_failure_threshold: int = 0
+## The modified value that indicates how many rolls are made each time the Component checks for Encounters
 var current_rolls_per_encounter_check: int = 0
 
+## The Current Encounter Die
 var current_encounter_die: DiceRoller.game_die = starting_die
 
+## Number of NPCs spawned per encounter
 var npcs_per_encounter: int = 1
 
+## An Enum for each possible result for a Rolled Check
 enum die_check_result { CRIT_SUCCESS, SUCCESS, FAILURE, CRIT_FAILURE}
 
-# Called when the node enters the scene tree for the first time.
+# Called when the node enters the scene tree for the first time. Sets initial values.
 func _ready() -> void:
 	CrabbyConsole.add_custom_command("roll_dice", func(): return DiceRoller.roll(DiceRoller.game_die.D6))
 	CrabbyConsole.add_custom_command("roll_for_encounter", func(): return roll_for_encounter())
 
 	update_encounter_values()
 
+## Updates current modifier values based on the Room Context data from the Room the Player is currently in
 func process_room_context_data(room_context_data: Dictionary):
 	if room_context_data.is_empty():
 		return
@@ -53,6 +72,7 @@ func process_room_context_data(room_context_data: Dictionary):
 				if critical_failure_threshold_modifier != value:
 					set_critical_failure_modifier(value)
 
+## Updates all Encounter Values, derriving all Current values by applying all Modifiers to all Base values
 func update_encounter_values():
 	current_success_threshold = success_threshold + success_threshold_modifier
 	current_critical_failure_threshold = critical_failure_threshold + critical_failure_threshold_modifier
@@ -70,11 +90,13 @@ func set_rolls_per_encounter_check_modifier(new_value: int):
 	rolls_per_encounter_check_modifier = new_value
 	update_encounter_values()
 
+## Randomly picks an NPC to fight, gets Room and Door cards to reward the Player with, then requests a new Encounter
 func start_encounter():
 	GameManager.set_current_encounter_data(pick_npcs_to_fight(), pick_room_cards(), pick_door_cards())
 	reset_encounter_die()
 	get_tree().call_group("Exploration_Scene", "start_battle_encounter")
 
+## Randomly picks a number of Room Cards from the GlobalVariables list
 func pick_room_cards() -> Array[Dictionary]:
 	var return_list: Array[Dictionary] = []
 	var cards_awarded_count: int = DiceRoller.roll(reward_room_card_dice_size)
@@ -91,6 +113,7 @@ func pick_room_cards() -> Array[Dictionary]:
 
 	return return_list
 
+## Randomly picks a number of Door Cards from the GlobalVariables list
 func pick_door_cards() -> Array[String]:
 	var return_list: Array[String] = []
 	var cards_awarded_count: int = DiceRoller.roll(reward_door_card_dice_size)
@@ -102,6 +125,7 @@ func pick_door_cards() -> Array[String]:
 
 	return return_list
 
+## Randomly picks a number of NPCs from the GlobalVariables list
 func pick_npcs_to_fight() -> Array[String]:
 	var return_list: Array[String] = []
 
@@ -112,6 +136,7 @@ func pick_npcs_to_fight() -> Array[String]:
 	
 	return return_list
 
+## Rolls to determine whether the Player will be put in an encounter based on the Encounter Check results
 func roll_for_encounter():
 	print("// // NEW ROLL //")
 
@@ -135,6 +160,7 @@ func roll_for_encounter():
 			die_check_result.CRIT_FAILURE:
 				print("!CRIT FAIL! - STEP DOWN x2")
 
+## Makes an encounter Check, updating the Encounter Die with the result
 func make_encounter_check() -> die_check_result:
 	var result = roll_encounter_die()
 	print("RESULT: " + str(result))
@@ -156,12 +182,15 @@ func make_encounter_check() -> die_check_result:
 	
 	return die_check_result.FAILURE
 
+## Rolls the Current Encounter Die
 func roll_encounter_die() -> int:
 	return DiceRoller.roll(current_encounter_die)
 
+## Sets the Current Encounter die back to Maximum
 func reset_encounter_die():
 	current_encounter_die = maximum_die
 
+## Change the current Encounter Die step either up or down by a given number of stages.
 func change_encounter_die_step(step_change: int):
 	var current_die_key = DiceRoller.game_die.find_key(current_encounter_die)
 	var game_dice_key_list = DiceRoller.game_die.keys()
@@ -172,6 +201,7 @@ func change_encounter_die_step(step_change: int):
 
 		current_encounter_die = DiceRoller.game_die.get(game_dice_key_list[new_current_die_key_index])
 
+## Restores data from back up
 func restore_data(saved_map_data: R_Map_Data):
 	current_success_threshold = saved_map_data.current_success_threshold
 	success_threshold_modifier = saved_map_data.success_threshold_modifier
@@ -186,6 +216,7 @@ func restore_data(saved_map_data: R_Map_Data):
 
 	npcs_per_encounter = saved_map_data.npcs_per_encounter
 
+## Saves data to back up
 func save_data():
 	var base_map_data: Map_Data = dungeon_map_component.map_data_resource
 

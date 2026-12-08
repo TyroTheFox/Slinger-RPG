@@ -1,13 +1,22 @@
 extends Node
 class_name C_Floating_UI
+## A Component for 2D elements intended to allow it to move along with a 3D object
+##
+## A Component Node for 2D screen elements intended to allow it to track and move 
+## along with a 3D target Object and appear to be following it in 2D space. Useful
+## for UI elements intended to hover over 3D in-game objects.
+##
+## A suitable object target would either be an extra Node3D attached just for this
 
+## The 3D Target Node
 @export var target: Node3D
+## 3D offset from the position
 @export var offset_3d: Vector3
-
+## The attached node, expecting a Control object
 @onready var _parent: Control = get_parent()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+# Called every frame. Updates the attached Node's current position
+func _process(_delta: float) -> void:
 	if !_parent:
 		return
 	

@@ -50,7 +50,7 @@ func get_map_data_entry_by_name(map_data_name: String) -> R_Map_Data:
 func check_for_map_data_entry_by_name(map_data_name: String) -> bool:
 	return map_data_list.has(map_data_name)
 
-func set_map_grid_data(map_data_name: String, new_room_grid: Array[Array], full_grid_width: int, full_grid_height: int):
+func set_map_grid_data(map_data_name: String, new_room_grid: Array[Array], full_grid_width: float, full_grid_height: float):
 	var map_data = get_map_data_entry_by_name(map_data_name)
 
 	if map_data:

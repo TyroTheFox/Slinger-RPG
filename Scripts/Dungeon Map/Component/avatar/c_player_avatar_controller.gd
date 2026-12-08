@@ -1,5 +1,6 @@
 extends Node
 class_name C_Player_Avatar_Controller
+## Player Avatar Controller Component that handles overall Functionality
 
 @onready var map_manager: Map_Manager = %map_manager
 @onready var avatar_spawner: C_Avatar_Spawner = $"../c_avatar_spawner"
@@ -8,16 +9,12 @@ class_name C_Player_Avatar_Controller
 
 var avatar_instance: C_Player_Map_Avatar
 
-# Called when the node enters the scene tree for the first time.
+# Called when the node enters the scene tree for the first time. Connects to the Map Manager Load Complete Signal
 func _ready() -> void:
 	map_manager.load_finished.connect(_on_map_load_complete)
 
+## When the map is complete, sets up the variables for the Player Avatar
 func _on_map_load_complete(map_instance: Room_Map, map_data_component: C_Dungeon_Map):
-	avatar_spawner.spacing_x = map_data_component.spacing_x
-	avatar_spawner.spacing_z = map_data_component.spacing_z
-	avatar_spawner.full_grid_width = map_data_component.full_grid_width
-	avatar_spawner.full_grid_height = map_data_component.full_grid_height
-
 	var map_default_spawn_position: Vector2i = map_data_component.map_data_resource.avatar_spawn_position
 
 	if SaveManager.check_for_first_save_made_status():
@@ -37,12 +34,15 @@ func _on_map_load_complete(map_instance: Room_Map, map_data_component: C_Dungeon
 
 	avatar_instance.avatar_grid_movement_component.update_current_room_as_traversable()
 
+## When the Room Grid is updated in the Map Grid Data Component, updates the Avatar instance
 func _on_room_data_updated(room_grid: Array[Array]):
 	avatar_instance.set_room_grid(room_grid)
 
+## When the Room Data list is updated in the Map Room Data Component, updates the Avatar instance
 func _on_room_list_updated(room_database: R_Dictionary_Database, square_list: Array[C_Room_Square]):
 	avatar_instance.set_room_list(room_database, square_list)
 
+## Moves the avatar to a given position
 func move_avatar(move_vector: Vector2i):
 	if avatar_instance:
 		avatar_instance.move_by(move_vector)

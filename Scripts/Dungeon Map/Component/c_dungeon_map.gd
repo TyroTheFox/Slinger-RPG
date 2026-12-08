@@ -5,8 +5,6 @@ signal room_data_updated(room_grid: Array[Array])
 signal room_list_updated(room_database: R_Dictionary_Database, square_list: Array[C_Room_Square])
 
 @export var map_data_resource: Map_Data
-@export var spacing_x: float = 1.0
-@export var spacing_z: float = 1.0
 
 @export var dungeon_squares_component: C_Dungeon_Squares
 @export var dungeon_rooms_component: C_Dungeon_Rooms
@@ -17,9 +15,6 @@ signal room_list_updated(room_database: R_Dictionary_Database, square_list: Arra
 var room_map_component: Room_Map = null
 
 var room_grid: Array[Array]
-
-var full_grid_width = 0
-var full_grid_height = 0
 
 var allow_for_encounters = false
 
@@ -55,10 +50,9 @@ func recreate_map_data_from_saved_data():
 	var saved_map_data: R_Map_Data = SaveManager.get_map_data_entry_by_name(map_data_resource.name)
 	var saved_room_grid: Array[Array] = saved_map_data.room_grid
 
-	full_grid_width = saved_map_data.full_grid_width
-	full_grid_height = saved_map_data.full_grid_height
+	GlobalVariables.full_grid_dimentions.x = saved_map_data.full_grid_width
+	GlobalVariables.full_grid_dimentions.y = saved_map_data.full_grid_height
 
-	room_map_component.set_up_values(spacing_x, spacing_z, full_grid_width, full_grid_height)
 
 	room_grid.clear()
 
@@ -91,11 +85,9 @@ func recreate_map_data_from_saved_data():
 func create_map_data_from_base_map_resource():
 	map_data_resource.calculate_room_data()
 	var room_map = map_data_resource.map_grid
-	
-	full_grid_width = room_map.size() * spacing_x
-	full_grid_height = room_map[0].size() * spacing_z
 
-	room_map_component.set_up_values(spacing_x, spacing_z, full_grid_width, full_grid_height)
+	GlobalVariables.full_grid_dimentions.x = room_map.size() * GlobalVariables.grid_square_dimentions.x
+	GlobalVariables.full_grid_dimentions.y = room_map[0].size() * GlobalVariables.grid_square_dimentions.y
 	
 	for i in room_map.size():
 		room_grid.append([])
@@ -190,7 +182,12 @@ func save_game_data():
 	if !SaveManager.check_for_map_data_entry_by_name(map_resource_name):
 		SaveManager.create_new_map_data_entry(map_resource_name, true)
 
-	SaveManager.set_map_grid_data(map_resource_name, room_grid, full_grid_width, full_grid_height)
+	SaveManager.set_map_grid_data(
+		map_resource_name, 
+		room_grid, 
+		GlobalVariables.full_grid_dimentions.x, 
+		GlobalVariables.full_grid_dimentions.y
+	)
 
 	dungeon_squares_component.save_data()
 	dungeon_rooms_component.save_data()

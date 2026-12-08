@@ -6,6 +6,5 @@
 script = ExtResource("1_55jfj")
 id = 0
 name = "Test"
-encounter_rate_change = 1
-event_rate_change = 1
+roll_per_encounter = 1
 metadata/_custom_type_script = "uid://dnynnull02iyc"
