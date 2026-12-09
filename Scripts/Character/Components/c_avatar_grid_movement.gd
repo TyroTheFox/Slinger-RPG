@@ -66,8 +66,8 @@ func update_space_position():
 
 ## Updates the current In-Game Co-ordinates of the Target Square
 func update_target_position():
-	var x_position = grid_position.x * GlobalVariables.grid_square_dimentions.x
-	var z_position = grid_position.y * GlobalVariables.grid_square_dimentions.y
+	var x_position = grid_target.x * GlobalVariables.grid_square_dimentions.x
+	var z_position = grid_target.y * GlobalVariables.grid_square_dimentions.y
 
 	var grid_offset_x = GlobalVariables.full_grid_dimentions.x * 0.5
 	var grid_offset_z = GlobalVariables.full_grid_dimentions.y * 0.5
@@ -126,6 +126,7 @@ func face_toward_target_square():
 		return
 	
 	var target_square_3D = Vector3(target_position.x, 0, target_position.y)
+
 	player_model.look_at(target_square_3D, Vector3(0, 1, 0))
 	player_model.rotation.x = 0
 

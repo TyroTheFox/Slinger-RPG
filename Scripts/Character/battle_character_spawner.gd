@@ -34,4 +34,3 @@ func spawn_character_from_current_encounter_data(mode: character_mode, character
 	character_node.look_at_from_position(character_spawn_point, direction_facing_target)
 
 	return character_node
-

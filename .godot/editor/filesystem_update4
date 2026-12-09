@@ -3,3 +3,77 @@ res://Themes/base_game_theme.tres
 res://Scenes/Game Scene/Dungeon Map/dungeon_map_scene.tscn
 res://Scripts/Dungeon Map/map_manager.gd
 res://Scripts/Dungeon Map/GUI/place_room_menu/gui_room_shape_menu_controller.gd
+res://Assets/Room Data/Room Context Data/test_context.tres
+res://Scenes/Character/player_character.tscn
+res://Scripts/game_over_scene.gd
+res://Scripts/global_variables.gd
+res://Scripts/Battle Scene/battle_scene.gd
+res://Scripts/Battle Scene/Component/c_floating_ui.gd
+res://Scripts/Battle Scene/GUI/gui_battle_scene.gd
+res://Scripts/Battle Scene/GUI/gui_charge.gd
+res://Scripts/Battle Scene/GUI/gui_damage_numbers_spawner.gd
+res://Scripts/Battle Scene/GUI/gui_energy.gd
+res://Scripts/Battle Scene/GUI/gui_hp_panel.gd
+res://Scripts/Character/c_npc_character.gd
+res://Scripts/Character/c_player_character.gd
+res://Scripts/Character/c_player_map_avatar.gd
+res://Scripts/Character/Behaviour/bh_make_attack.gd
+res://Scripts/Character/Components/c_avatar_grid_movement.gd
+res://Scripts/Character/Components/c_avatar_grid_navigation.gd
+res://Scripts/Character/Components/c_hp_npc.gd
+res://Scripts/Character/Components/c_hp_player.gd
+res://Scripts/Character/Components/NPC Actions/npc_action.gd
+res://Scripts/Character/Components/NPC Actions/npc_a_basic_attack.gd
+res://Scripts/Character/GUI/gui_enemy_stat_box.gd
+res://Scripts/Dungeon Map/dungeon_map_scene.gd
+res://Scripts/Dungeon Map/room_map.gd
+res://Scripts/Dungeon Map/Component/c_dungeon_map.gd
+res://Scripts/Dungeon Map/Component/c_player_controls.gd
+res://Scripts/Dungeon Map/Component/avatar/c_avatar_interaction.gd
+res://Scripts/Dungeon Map/Component/avatar/c_avatar_spawner.gd
+res://Scripts/Dungeon Map/Component/avatar/c_player_avatar_controller.gd
+res://Scripts/Dungeon Map/Component/room/c_room_square.gd
+res://Scripts/Dungeon Map/Component/room/data/c_dungeon_doors.gd
+res://Scripts/Dungeon Map/Component/room/data/c_dungeon_random_encounter.gd
+res://Scripts/Dungeon Map/Component/room/data/c_dungeon_rooms.gd
+res://Scripts/Dungeon Map/Component/room/data/c_dungeon_room_effect.gd
+res://Scripts/Dungeon Map/Component/room/data/c_dungeon_squares.gd
+res://Scripts/Dungeon Map/Component/room/data/c_grid_room.gd
+res://Scripts/Dungeon Map/Component/room/mesh/c_room_doors.gd
+res://Scripts/Dungeon Map/Component/room/mesh/c_room_door_node.gd
+res://Scripts/Dungeon Map/Component/room/mesh/c_room_mesh_part.gd
+res://Scripts/Dungeon Map/Component/room/mesh/c_room_walls.gd
+res://Scripts/Dungeon Map/Data/map_data.gd
+res://Scripts/Dungeon Map/Data/room_context_data.gd
+res://Scripts/Dungeon Map/Data/room_grid_shape_data.gd
+res://Scripts/Dungeon Map/GUI/exploration_gui_controller.gd
+res://Scripts/Dungeon Map/GUI/two_grid_pos_interaction_point.gd
+res://Scripts/Dungeon Map/GUI/use_door_card_menu_controller.gd
+res://Scripts/Dungeon Map/GUI/Components/gui_c_choice_space.gd
+res://Scripts/Dungeon Map/GUI/Components/gui_c_map_interaction.gd
+res://Scripts/Dungeon Map/GUI/Components/gui_c_map_overlay.gd
+res://Scripts/Dungeon Map/GUI/exploration_menu/gui_dungeon_map_menu.gd
+res://Scripts/Dungeon Map/GUI/exploration_menu/room_grid_map_square.gd
+res://Scripts/Dungeon Map/GUI/place_room_menu/gui_card_menu.gd
+res://Scripts/Dungeon Map/GUI/place_room_menu/gui_place_room_menu.gd
+res://Scripts/Dungeon Map/GUI/place_room_menu/gui_room_card.gd
+res://Scripts/Dungeon Map/GUI/place_room_menu/gui_room_context_card.gd
+res://Scripts/Dungeon Map/GUI/place_room_menu/room_grid_choice_shape.gd
+res://Scripts/Dungeon Map/GUI/place_room_menu/room_grid_choice_square.gd
+res://Scripts/Menus/main_menu_scene.gd
+res://Scripts/Utility/dice_roller.gd
+res://Scripts/Utility/game_manager.gd
+res://Scripts/Utility/loading_screen.gd
+res://Scripts/Utility/player_manager.gd
+res://Scripts/Utility/save_manager.gd
+res://Scripts/Utility/scene_manager.gd
+res://Scripts/Utility/Data/r_dictionary_database.gd
+res://Scripts/Utility/Data/r_game_data.gd
+res://Scripts/Utility/Data/r_map_data.gd
+res://Scripts/Utility/Data/r_player_data.gd
+res://Scripts/Weapon/c_weapon.gd
+res://Scripts/Weapon/Components/c_projectile_attack_animation.gd
+res://Scripts/Weapon/Components/c_weapon_attack.gd
+res://Scripts/Weapon/Components/c_weapon_battery.gd
+res://Scripts/Weapon/Components/c_weapon_defend.gd
+res://Scripts/Character/battle_character_spawner.gd
