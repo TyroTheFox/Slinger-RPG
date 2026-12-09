@@ -1,5 +1,6 @@
 extends Node3D
 class_name Dungeon_Map_Scene
+## Top Level Controller for the Dungeon Map Scene itself, handling the Room Map and it's menus
 
 @onready var map_manager: Map_Manager = %map_manager
 @onready var lookdown_camera: Camera3D = %lookdown_camera

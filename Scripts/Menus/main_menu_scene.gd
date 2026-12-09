@@ -1,12 +1,15 @@
 extends Control
 class_name Main_Menu_Scene
+## Top Level Main Menu Scene Controller that handles Player Interaction with the Main Menu
 
+## Initial Scene to move the Player to when they push the Start Game Button
 @export var initial_game_scene: GlobalVariables.screen_state = GlobalVariables.screen_state.DUNGEON_MAP
 
 @onready var main_menu_screen: Control = %main_menu_screen
 @onready var create_new_game_screen: Control = %create_new_game_screen
 @onready var load_game_screen: Control = %load_save_screen
 
+## Container Nodes for all the Save Games
 @onready var save_container: VBoxContainer = %save_container
 
 func _ready() -> void:
@@ -28,6 +31,7 @@ func _on_back_pressed() -> void:
 	load_game_screen.visible = false
 	clear_save_container()
 
+## Called when you Submit your Player Name when you make a New Game
 func _on_line_edit_text_submitted(new_text: String) -> void:
 	if new_text.is_empty():
 		return

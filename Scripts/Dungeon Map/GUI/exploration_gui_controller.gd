@@ -1,5 +1,6 @@
 extends Control
 class_name Exploration_GUI_Controller
+## Top Level GUI Controller for the entire menu system for the Exploration Room Map mode of the game
 
 @onready var map_manager: Map_Manager = %map_manager
 @onready var animation_player: AnimationPlayer = %animation_player
@@ -53,9 +54,11 @@ func _ready() -> void:
 			map_overlay_gui_component.process_room_data()
 	)
 
+## Displays the Place Room Menu
 func display_place_shape_overlay():
 	place_room_menu.visible = true
 
+## Hides the Place Room Menu
 func hide_place_shape_overlay():
 	place_room_menu.visible = false
 
@@ -74,10 +77,12 @@ func show_shape_covers_another_room_message():
 func show_shape_not_next_to_traversable_room():
 	animation_player.play("show_shape_not_adjacent_to_traversable_room_message")
 
+## Adds the currently selected Room Card to the Screen
 func display_used_card(used_card: GUI_Room_Card):
 	used_card_space.add_child(used_card)
 	used_room_card = used_card
 
+## Remove the current selected Room Card from the Screen
 func remove_used_card():
 	used_card_space.remove_child(used_room_card)
 	used_room_card.queue_free()
@@ -86,6 +91,7 @@ func remove_used_card():
 func update_used_card_data(data: Dictionary):
 	used_card_data = data
 
+## Gets the Room Effect of the room the Player is in, displaying it to the Screen
 func set_current_context_label_value(context_name: String):
 	if !context_name.is_empty():
 		current_room_context_display_label.text = context_name

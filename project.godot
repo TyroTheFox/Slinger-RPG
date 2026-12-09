@@ -50,6 +50,10 @@ Room_Map=""
 Map_Manager=""
 Map_Avatar=""
 
+[gui]
+
+theme/custom="uid://mi1oijqb721j"
+
 [input]
 
 ui_accept={

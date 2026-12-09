@@ -1,5 +1,6 @@
 extends Resource
 class_name R_Player_Data
+## Player Data Resource, which handles all the data relevant to the Player's current state
 
 @export var name: String = ""
 @export var room_shape_card_id_count: int = 0

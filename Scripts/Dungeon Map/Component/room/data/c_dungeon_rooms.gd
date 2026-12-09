@@ -1,16 +1,16 @@
 extends Node
 class_name C_Dungeon_Rooms
+## Dungeom Map Room Data Component that manages data about each Room in the Map
 
+## Called when the Room Data is updated
 signal room_context_updated(room_data: Dictionary)
 
 var dungeon_map_component: C_Dungeon_Map = null
 
+## Room Dictionary Database Resource for holding Room Data
 var database_resource: R_Dictionary_Database
 
-# var room_list: Array[Dictionary] = []
-# var room_index_count: int = 0
-
-# Called when the node enters the scene tree for the first time.
+# Called when the node enters the scene tree for the first time. Sets up initial values.
 func _ready() -> void:
 	CrabbyConsole.add_custom_command("print_room_list", func(): print(database_resource.data))
 	CrabbyConsole.add_custom_command("print_room_count", func(): print(database_resource.entry_count()))
@@ -26,20 +26,15 @@ func _ready() -> void:
 
 	database_resource = R_Dictionary_Database.new()
 
+## Returns Room Data according to a Room ID. Returns a -1 if it doesn't exist.
 func get_room_data_by_id(id: int) -> Dictionary:
 	return database_resource.get_data_by_id(id)
 
-	# var room_data_index = get_room_data_index_by_id(id)
-
-	# if room_data_index != -1:
-	# 	return room_list[room_data_index]
-	# else:
-	# 	return {}
-
+## Returns the Room Data position within the Database list. Returns a -1 if it doesn't exists.
 func get_room_data_index_by_id(id: int) -> int:
 	return database_resource.get_data_index_by_id(id)
-	# return room_list.find_custom(func(entry: Dictionary): return entry.id == id)
 
+## Updates the Walls for each Room Square in the Room Grid
 func update_room_walls():
 	var room_grid: Array[Array] = dungeon_map_component.room_grid
 
@@ -53,6 +48,7 @@ func update_room_walls():
 			if current_room_instance:
 				current_room_instance.calculate_room_walls()
 
+## Scans the Room Grid for Rooms to record
 func scan_room_grid_for_room_shapes():
 	var room_grid: Array[Array] = dungeon_map_component.room_grid.duplicate_deep()
 
@@ -108,6 +104,7 @@ func scan_pass(room_grid_copy: Array[Array], room_grid: Array[Array]):
 		
 		scan_pass(room_grid_copy, room_grid)
 
+## Registers a Shape made up of individual Room Squares to either a new Room or an existing Room
 func register_shapes_to_room_id(new_room_squares: Array[C_Room_Square]):
 	var current_id_count = database_resource.id_count
 	var neighbour_room_ids = search_neighbours_for_room_ids(new_room_squares)
@@ -135,6 +132,7 @@ func register_shapes_to_room_id(new_room_squares: Array[C_Room_Square]):
 		else:
 			update_existing_room_data(found_room_index, room_square)
 
+## Merges two Room entries together into one Room
 func merge_rooms_together(neighbour_room_ids: Array[int]):
 	var dungeon_squares_component = dungeon_map_component.dungeon_squares_component
 	var dungeon_doors_component = dungeon_map_component.dungeon_doors_component
@@ -169,6 +167,7 @@ func merge_rooms_together(neighbour_room_ids: Array[int]):
 			database_resource.remove_entry_by_id(room_data.id)
 			# room_list.pop_at(room_index)
 
+## Creates a new Room Entry
 func create_new_room_data(room_square: C_Room_Square):
 	# Room doesn't exist so make new room
 	var new_room_data = {
@@ -187,6 +186,7 @@ func create_new_room_data(room_square: C_Room_Square):
 	database_resource.add_entry(new_room_data)
 	# room_list.push_back(new_room_data)
 
+## Updates a Room Entry with a new Room Square as part of it
 func update_existing_room_data(found_room_index: int, room_square: C_Room_Square):
 	var dungeon_squares_component: C_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
 	var square_list: Array[C_Room_Square] = dungeon_squares_component.square_list
@@ -227,6 +227,8 @@ func update_existing_room_data(found_room_index: int, room_square: C_Room_Square
 
 		database_resource.data[found_room_index].squares.push_back(room_square.square_id)
 
+## Search through all Neighbouring Room Squares that match the Room Colour of that Square that are Orthognallty
+## adjacent, looking for the Room IDs they're attached to.
 func search_neighbours_for_room_ids(new_room_squares: Array[C_Room_Square]) -> Array[int]:
 	var dungeon_squares_component = dungeon_map_component.dungeon_squares_component
 
@@ -248,16 +250,13 @@ func search_neighbours_for_room_ids(new_room_squares: Array[C_Room_Square]) -> A
 
 	return neighbour_room_ids
 
+## Returns a list of Rooms marked as accessible by the Player in order of distance from the Player's
+## current position.
 func all_traversable_rooms_ordered_by_distance_to_room(new_room_id: int) -> Array:
-	# var new_room_index = room_list.find_custom(func(entry: Dictionary): return entry.id == new_room_id)
-	# var new_room_data = room_list[new_room_index]
-
 	var new_room_index = database_resource.get_data_index_by_id(new_room_id)
 	var new_room_data = database_resource.get_data_by_id(new_room_id)
 	var new_room_corner_position = Vector2i(new_room_data.x, new_room_data.y)
 
-	# var room_list_copy = room_list.duplicate()
-	
 	var room_list_copy = database_resource.get_data_copy()
 	room_list_copy.remove_at(new_room_index)
 
@@ -267,6 +266,7 @@ func all_traversable_rooms_ordered_by_distance_to_room(new_room_id: int) -> Arra
 
 	return return_ids
 
+## Used to sort a list of Room Data by distance away from a given Grid Co-ordinate
 func sort_by_distance_to_position(room_entry_a: Dictionary, room_entry_b: Dictionary, new_room_corner_position: Vector2i):
 	var room_corner_position_a = Vector2i(room_entry_a.x, room_entry_a.y)
 	var room_corner_position_b = Vector2i(room_entry_b.x, room_entry_b.y)
@@ -276,6 +276,8 @@ func sort_by_distance_to_position(room_entry_a: Dictionary, room_entry_b: Dictio
 
 	return distance_between_rooms_a < distance_between_rooms_b
 
+## Checks whether a given room is adjacent to another room by checking whether any of their constituant
+## squares touch or overlap with each other.
 func check_if_room_1_is_adjacent_to_room_2(room_id_1: int, room_id_2: int) -> bool:
 	var room_1_data: Dictionary = get_room_data_by_id(room_id_1)
 	var room_2_data: Dictionary = get_room_data_by_id(room_id_2)
@@ -292,6 +294,7 @@ func check_if_room_1_is_adjacent_to_room_2(room_id_1: int, room_id_2: int) -> bo
 
 	return any_room_1_squares_intersect_with_room_2_squares
 
+## Check if a given Room Square is touching or overlapping with another Room Square
 func check_if_square_1_is_intersecting_with_square_2(square_id_1: int, square_id_2: int) -> bool:
 	var dungeon_squares_component: C_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
 
@@ -313,14 +316,12 @@ func check_if_square_1_is_intersecting_with_square_2(square_id_1: int, square_id
 	else:
 		return false
 
+## Calculate the shortest distance between two given Room Squares
 func check_shortest_distance_between_room_squares(room_id_1: int, room_id_2: int) -> Dictionary:
 	var dungeon_squares_component: C_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
 	var square_list: Array[C_Room_Square] = dungeon_squares_component.square_list
 
 	var return_data = { "id_1": -1, "id_2": -1}
-
-	# var room_1_data = room_list[room_id_1]
-	# var room_2_data = room_list[room_id_2]
 
 	var room_1_data = database_resource.get_data_by_id(room_id_1)
 	var room_2_data = database_resource.get_data_by_id(room_id_2)
@@ -353,6 +354,8 @@ func check_shortest_distance_between_room_squares(room_id_1: int, room_id_2: int
 
 	return return_data
 
+## Update Room Data to be considered 'Accessible by the Player' according to Grid Position.
+## Usually the Grid Position is the Player's position.
 func update_room_as_traversable_by_grid_position(grid_position: Vector2i):
 	var considered_room_square_data = find_room_data_from_grid_position(grid_position)
 
@@ -363,6 +366,8 @@ func update_room_as_traversable_by_grid_position(grid_position: Vector2i):
 		if room_index != -1:
 			database_resource.data[room_index].traversable = true
 
+## Find the Room that covers the Given Grid Position. Returns a Dictionary with it's id set to -1
+## if no Room covers that Grid Position.
 func find_room_data_from_grid_position(grid_position: Vector2i) -> Dictionary:
 	var room_grid: Array[Array] = dungeon_map_component.room_grid
 
@@ -379,11 +384,14 @@ func find_room_data_from_grid_position(grid_position: Vector2i) -> Dictionary:
 	
 	return return_data
 
+## Used in maths made for checking the distance between two Squares. Calculates the second length of
+## a triangle where you know the size of both the Hypotenuse and one of the sides' length.
 func find_pythagoras_short_size(known_side_a: float, hypotenuse: float) -> float:
 	var short_side_squared = absf((hypotenuse*hypotenuse) - (known_side_a*known_side_a))
 
 	return sqrt(short_side_squared)
 
+## Applies a Room Context effect to a given Room
 func apply_room_context_card_effect(context_card_data: Dictionary, current_door_data: Dictionary):
 	var dungeon_room_effect_component = dungeon_map_component.dungeon_room_effect_component
 
@@ -411,12 +419,11 @@ func apply_room_context_card_effect(context_card_data: Dictionary, current_door_
 	# room_context_updated.emit(room_list[room_index])
 	room_context_updated.emit(database_resource.data[room_index])
 
+## Restores data from a back up.
 func restore_data(saved_map_data: R_Map_Data):
 	database_resource.restore_data(saved_map_data.room_list, saved_map_data.room_index_count)
-	# room_list = saved_map_data.room_list
 
-	# room_index_count = saved_map_data.room_index_count
-
+## Saves data to a back up
 func save_data():
 	var base_map_data: Map_Data = dungeon_map_component.map_data_resource
 

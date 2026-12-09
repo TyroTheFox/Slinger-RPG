@@ -1,11 +1,14 @@
 extends Control
 class_name Use_Door_Card_Menu_Controller
+## GUI Door Card Menu Controller that handles the menu where Players use Door Cards to apply
+## effects to rooms
 
 @onready var card_menu: GUI_Card_Menu = $door_card_menu
 @onready var player_room_context_cards: Array[Dictionary] = SaveManager.get_current_player_data_resource().room_context_cards
 
 var current_door_data = {}
 
+## Called when the Door Card is pressed
 var context_room_on_press_callable: Callable = func(new_room_card, room_card_data: Dictionary):
 	card_menu.card_space.remove_child(new_room_card)
 	# get_tree().call_group("Exploration_GUI", "display_used_card", new_room_card)
@@ -14,6 +17,7 @@ var context_room_on_press_callable: Callable = func(new_room_card, room_card_dat
 		"name": room_card_data.get("name")
 	})
 
+## Called when the Door Card is built to set up the Card object correctly
 var context_room_card_build_callable: Callable = func(new_room_card: Panel, per_card_click_callable: Callable, room_card_data: Dictionary):
 	new_room_card.title_label.text = room_card_data.get("name")
 	new_room_card.card_selected.connect(per_card_click_callable.bind(new_room_card, room_card_data))
@@ -29,6 +33,7 @@ func populate_menu():
 func clear_menu():
 	card_menu.clear_menu()
 
+## Called when the Folding Container that holds all the cards is opened or closed
 func _on_door_card_menu_folding_changed(is_folded: bool) -> void:
 	var player_data = SaveManager.get_current_player_data_resource()
 

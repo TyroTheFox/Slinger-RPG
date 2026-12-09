@@ -1,5 +1,6 @@
 extends Node
 class_name C_Player_Controls
+## Player Controls Component which handles player input, emitting signals according to said input
 
 signal move(move_x: int, move_y: int)
 signal rotate_shape(rotation_direction: Room_Grid_Choice_Shape.SHAPE_ROTATE_DIRECTION)
@@ -22,6 +23,7 @@ signal cancel_choice
 ## Rotate Shape Right
 @export var key_bind_rotate_right: String = "rotate_shape_right"
 
+## Input called upon Player Input, turns that into Signal Emits
 func _input(event: InputEvent) -> void:
 	var left_pushed = event.get_action_strength(key_bind_left) > 0 
 	var right_pushed = event.get_action_strength(key_bind_right) > 0

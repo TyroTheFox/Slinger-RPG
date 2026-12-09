@@ -1,5 +1,6 @@
 extends CanvasLayer
 class_name Loading_Screen
+## Loading Screen Scene Controller
 
 signal loading_screen_ready
 

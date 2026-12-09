@@ -1,5 +1,6 @@
 extends Node3D
 class_name C_Room_Doors
+## Map Room Door Controller Component for handling all Doors attached to a Map Room
 
 @onready var north_door: C_Room_Door_Node = $north_door
 @onready var east_door: C_Room_Door_Node = $east_door

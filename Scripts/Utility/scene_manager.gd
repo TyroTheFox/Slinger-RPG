@@ -1,5 +1,7 @@
 extends Node
 class_name G_Scene_Manager
+## Global Scene Manager that handles the transition between Game Screen Scenes, shifting between the
+## main 'Modes' of the Game.
 
 signal progress_changed(progress)
 signal load_finished

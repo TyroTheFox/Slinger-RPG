@@ -1,5 +1,6 @@
 extends Resource
 class_name R_Map_Data
+## Room Map Data Resource, which records all the relevant data for the Room Map's current state
 
 @export var name: String = ""
 

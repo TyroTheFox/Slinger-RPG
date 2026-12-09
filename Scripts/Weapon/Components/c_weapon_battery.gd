@@ -1,5 +1,8 @@
 extends Node
 class_name C_Weapon_Battery
+## Weapon Battery Component for Weapons which handles the Energy the Weapon runs on
+##
+## Can also be configured for different weapons to get different feels.
 
 signal start_charge
 signal stop_charge

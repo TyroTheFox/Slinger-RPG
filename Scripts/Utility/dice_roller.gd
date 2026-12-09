@@ -1,5 +1,6 @@
 extends Node
 class_name Dice_Roller
+## Global Dice Roller Singleton Class that handles rolled dice results
 
 @onready var random_gen: RandomNumberGenerator = RandomNumberGenerator.new()
 

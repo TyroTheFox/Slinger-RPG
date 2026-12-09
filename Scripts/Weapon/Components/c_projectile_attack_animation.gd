@@ -1,5 +1,7 @@
 extends Node
 class_name C_Projectile_Attack_Animation
+## Projectile Attack Animation Component which handles the Animation of firing something out of a 
+## weapon
 
 signal end_animation
 

@@ -1,5 +1,7 @@
 extends Node3D
 class_name Two_Grid_Pos_Interaction_Point
+## An Interaction Point Controller that creates a floating UI element which straddles between two different
+## grid positions. Usually used to represent where you can interact with Doors.
 
 @onready var ui_target: Node3D = $ui_target
 @onready var gui_interaction_point: Control = $gui_space/gui_interaction_point
@@ -36,5 +38,6 @@ func set_up(pos_1: Vector3, pos_2: Vector3, data: Dictionary):
 func _on_use_door_card_button_pressed() -> void:
 	get_tree().call_group("Exploration_Scene", "switch_to_use_door_card_mode", door_data)
 
+## Sets whether the GUI element is visible
 func set_gui_space_visibility(_visible: bool) -> void:
 	gui_interaction_point.visible = _visible

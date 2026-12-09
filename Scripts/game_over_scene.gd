@@ -1,5 +1,6 @@
 extends Control
 class_name Game_Over_Scene
+## GUI Controller for the Game Over Scene
 
 @export var reset_encounter_die_on_reload: bool = true
 

@@ -1,9 +1,13 @@
 extends Node
 class_name C_Dungeon_Map
+## Top Level Dungeon Map Data Component that handles the game's Dungeon Map data
 
+## Called with the Room Grid is updated
 signal room_data_updated(room_grid: Array[Array])
+## Called when the Room data in the Dungeon Rooms Component is updated
 signal room_list_updated(room_database: R_Dictionary_Database, square_list: Array[C_Room_Square])
 
+## Base Map Resource to build the initial data from
 @export var map_data_resource: Map_Data
 
 @export var dungeon_squares_component: C_Dungeon_Squares
@@ -12,12 +16,16 @@ signal room_list_updated(room_database: R_Dictionary_Database, square_list: Arra
 @export var dungeon_room_effect_component: C_Dungeon_Room_Effect
 @export var dungeon_random_encounter_component: C_Dungeon_Random_Encounter
 
+## The 3D Room Map Component that handles the 3D representation of the In-Game Room Map
 var room_map_component: Room_Map = null
 
+## Room Map Grid Array that holds all the C_Room_Square instances in their appropriate positions
 var room_grid: Array[Array]
 
+## Whether or not to allow Random Encounters to happen
 var allow_for_encounters = false
 
+## Initialise variables. Mostly tell the other Data Components about this Component
 func _ready() -> void:
 	CrabbyConsole.add_custom_command("toggle_encounter_rolling", func(): allow_for_encounters = !allow_for_encounters)
 	dungeon_doors_component.dungeon_map_component = self
@@ -31,21 +39,26 @@ func _ready() -> void:
 
 	# save_game_data()
 
+## Returns the Room List from Dungeon Rooms Component
 func get_room_list() -> Array[Dictionary]:
 	return dungeon_rooms_component.database_resource.data
 
+## Get the Dungeon Rooms Component database
 func get_room_database() -> R_Dictionary_Database:
 	return dungeon_rooms_component.database_resource
 
+## Get the Squares list from Dungeon Squares Component
 func get_squares_list() -> Array[C_Room_Square]:
 	return dungeon_squares_component.square_list
 
+## Process the Room Data to create the Room Map data, either from backed up data or from a base data resource
 func process_room_data() -> void:
 	if SaveManager.check_for_first_save_made_status():
 		recreate_map_data_from_saved_data()
 	else:
 		create_map_data_from_base_map_resource()
 
+## Recreates the Room Map data from backed up data
 func recreate_map_data_from_saved_data():
 	var saved_map_data: R_Map_Data = SaveManager.get_map_data_entry_by_name(map_data_resource.name)
 	var saved_room_grid: Array[Array] = saved_map_data.room_grid
@@ -82,6 +95,7 @@ func recreate_map_data_from_saved_data():
 	dungeon_doors_component.update_squares_with_doors()
 	dungeon_doors_component.check_if_attached_to_current_room()
 
+## Creates Room Map data from the Base Map Resource object
 func create_map_data_from_base_map_resource():
 	map_data_resource.calculate_room_data()
 	var room_map = map_data_resource.map_grid
@@ -107,13 +121,16 @@ func create_map_data_from_base_map_resource():
 
 	save_game_data()
 
+## Updates the state of all Room Squares, usually regarding adjacent squares and walls
 func update_room_squares():
 	dungeon_squares_component.update_room_square_data()
 	dungeon_rooms_component.update_room_walls()
-	
+
+## Creates a new Room Square entry
 func create_room_square(x: int, y: int, colour: GlobalVariables.room_colours) -> C_Room_Square:
 	return room_map_component.create_room_square(x, y, colour)
 
+## Creates a new Room Entry
 func add_room(room_position: Vector2i, room_square_list: Array[Vector2i], colour: GlobalVariables.room_colours):
 	var new_room_squares: Array[C_Room_Square] = room_map_component.add_room(room_position, room_square_list, colour)
 
@@ -130,13 +147,17 @@ func add_room(room_position: Vector2i, room_square_list: Array[Vector2i], colour
 
 	room_data_updated.emit(room_grid)
 
+## Adds a Door entry for a given room based on it's Grid Position
 func add_door_to_room(grid_position: Vector2i):
 	dungeon_doors_component.add_door(grid_position)
 	dungeon_doors_component.update_squares_with_doors()
 
+## Updates a Room entry as a Tranversable Room, meaning the player can access it
 func update_room_as_traversable_by_grid_position(grid_position: Vector2i):
 	dungeon_rooms_component.update_room_as_traversable_by_grid_position(grid_position)
 
+## Updates the Context Data of the Room the Player has interacted with. This cannot be the Room the Player
+## is currently in.
 func update_room_context_display():
 	var current_player_room = dungeon_rooms_component.find_room_data_from_grid_position(SaveManager.get_player_grid_position())
 
@@ -152,10 +173,12 @@ func update_room_context_display():
 	else:
 		get_tree().call_group("Exploration_GUI", "set_current_context_label_value", context_data.context_effect_id)
 
+## Checks for an Encounter
 func perform_encounter_checks():
 	if allow_for_encounters:
 		dungeon_random_encounter_component.roll_for_encounter()
 
+## Checks for the current Room Effect Data for the Player's Position 
 func update_encounter_check_values():
 	var current_player_room = dungeon_rooms_component.find_room_data_from_grid_position(SaveManager.get_player_grid_position())
 
@@ -173,9 +196,11 @@ func update_encounter_check_values():
 
 	dungeon_random_encounter_component.process_room_context_data(room_context_data)
 
+## Resets the current Encounter Die
 func reset_encounter_die():
 	dungeon_random_encounter_component.reset_encounter_die()
 
+## Saves data to back up for this Component and all Subcomponents
 func save_game_data():
 	var map_resource_name: String = map_data_resource.name
 

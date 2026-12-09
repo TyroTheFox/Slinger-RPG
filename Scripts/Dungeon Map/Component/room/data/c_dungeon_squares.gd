@@ -1,9 +1,12 @@
 extends Node
 class_name C_Dungeon_Squares
+## Dungeom Map Room Square Data Component that manages data about each individual square on the Grid Map
 
 var dungeon_map_component: C_Dungeon_Map = null
 
+## Room Square list containing all the Squares on the map in a linear list.
 var square_list: Array[C_Room_Square] = []
+## Current ID value, used for creating Unique IDs for each Room Square
 var square_index_count: int = 0
 
 # Called when the node enters the scene tree for the first time.
@@ -11,6 +14,7 @@ func _ready() -> void:
 	CrabbyConsole.add_custom_command("print_square_list", func(): print(square_list))
 	CrabbyConsole.add_custom_command("print_square_count", func(): print(square_list.size()))
 
+## Returns a Room Square according to the Unique ID
 func get_square(id: int) -> C_Room_Square:
 	var square_index = square_list.find_custom(func(square: C_Room_Square): return square.square_id == id)
 
@@ -19,6 +23,7 @@ func get_square(id: int) -> C_Room_Square:
 
 	return null
 
+## Returns a Grid Room Component according to a Room Square id
 func get_square_grid_data_component(id: int) -> C_Grid_Room:
 	var found_square = get_square(id)
 
@@ -27,12 +32,14 @@ func get_square_grid_data_component(id: int) -> C_Grid_Room:
 	
 	return null
 
+## Updates the Room ID for a given Room Square
 func update_square_room_id(id: int, new_room_id: int):
 	var square = get_square(id)
 
 	if square:
 		square.room_id = new_room_id
 
+## Updates all Room Square data, mainly for checking for checking for Adjacent Squares
 func update_room_square_data():
 	var room_grid: Array[Array] = dungeon_map_component.room_grid
 
@@ -46,6 +53,7 @@ func update_room_square_data():
 			if current_room_instance:
 				process_room_adjacency_checks(grid_x, grid_y, max_x, max_y)
 
+## Processes a Room Square to update it's list of adjacent Room Squares that match it's Room Colour.
 func process_room_adjacency_checks(grid_x: int, grid_y: int, max_x: int, max_y: int):
 	var room_grid: Array[Array] = dungeon_map_component.room_grid
 
@@ -100,6 +108,7 @@ func process_room_adjacency_checks(grid_x: int, grid_y: int, max_x: int, max_y: 
 
 	room_grid[grid_x][grid_y].c_grid_room = current_room_data_component
 
+## Update the Room Squares Door State. Whether or not to show a Door and where.
 func update_door_state(room_1_id: int, room_2_id: int):
 	var square_1: C_Room_Square = get_square(room_1_id)
 	var square_2: C_Room_Square = get_square(room_2_id)
@@ -138,6 +147,7 @@ func update_door_state(room_1_id: int, room_2_id: int):
 		square_2.update_wall_state(square_2_direction, false)
 		square_2.update_door_state(square_2_direction, true)
 
+## Registers a Room Square to this Component
 func register_square_id(room_square: C_Room_Square) -> int:
 	if room_square.square_id == -1:
 		room_square.square_id = square_index_count
@@ -149,6 +159,7 @@ func register_square_id(room_square: C_Room_Square) -> int:
 	
 	return room_square.square_id
 
+## Restores data from a back up
 func restore_data(saved_map_data: R_Map_Data):
 	var room_grid = dungeon_map_component.room_grid
 	var saved_square_list: Array[int] = saved_map_data.square_list.duplicate_deep()
@@ -172,6 +183,7 @@ func restore_data(saved_map_data: R_Map_Data):
 				square_list.push_back(room_grid_square)
 				room_grid_square.dungeon_squares_component = self
 
+## Saves data to a back up.
 func save_data():
 	var base_map_data: Map_Data = dungeon_map_component.map_data_resource
 

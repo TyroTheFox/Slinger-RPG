@@ -1,5 +1,10 @@
 extends Node
 class_name C_Grid_Room
+## A Room Square Data Component intended to retain information regarding the Map Grid
+##
+## A Room Square Data Component intended to retain information regarding the Map Grid
+## like the ID of each Square in each neighbouring position, room grid, current grid 
+## position and the Square ID of the Square ID it's attached to.
 
 var square_id: int = -1
 

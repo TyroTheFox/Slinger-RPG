@@ -1,0 +1,40 @@
+[gd_resource type="Theme" format=3 uid="uid://mi1oijqb721j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hwuih"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ruel"]
+bg_color = Color(0.10190212, 0, 0.6527172, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qby60"]
+bg_color = Color(0, 0.36880857, 0.95367306, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oq1d3"]
+bg_color = Color(0.51571727, 0.61356145, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5mka"]
+bg_color = Color(0.29593822, 0.36007112, 1, 1)
+border_width_left = 3
+border_width_top = 3
+corner_radius_top_left = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+shadow_color = Color(0, 0, 0, 0.90588236)
+shadow_size = 3
+shadow_offset = Vector2(0.5, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b4xf1"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3uas1"]
+bg_color = Color(0.38663998, 0.5036131, 1, 1)
+
+[resource]
+Button/styles/disabled = SubResource("StyleBoxFlat_hwuih")
+Button/styles/hover = SubResource("StyleBoxFlat_3ruel")
+Button/styles/normal = SubResource("StyleBoxFlat_qby60")
+Button/styles/pressed = SubResource("StyleBoxFlat_oq1d3")
+Panel/styles/panel = SubResource("StyleBoxFlat_c5mka")
+ProgressBar/constants/outline_size = 7
+ProgressBar/styles/background = SubResource("StyleBoxFlat_b4xf1")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_3uas1")

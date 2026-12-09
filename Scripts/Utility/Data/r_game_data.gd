@@ -1,5 +1,6 @@
 extends Resource
 class_name R_Game_Data
+## Game Data Resource that handles all of the Game Data relevant to the game. A Game Save.
 
 @export var name: String = ""
 

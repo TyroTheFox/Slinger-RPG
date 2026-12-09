@@ -1,5 +1,8 @@
 extends Node
 class_name Map_Manager
+## Loads in the current Map Scene and initialises the Room Map it contains
+## TODO: Refactor this to just swap the Resource data the Room Map uses to build itself rather than
+## load an entire scene. This no longer needs to work like this anymore.
 
 signal progress_changed(progress)
 signal load_finished(map_instance: Room_Map, map_data_component: C_Dungeon_Map)

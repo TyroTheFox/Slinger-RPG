@@ -1,5 +1,8 @@
 extends Node
 class_name C_Weapon_Defend
+## Weapon Defend Component tha handles the Player's Sheild action to protect from damage
+##
+## Can be modified to give different feels
 
 signal start_defend
 signal end_defend

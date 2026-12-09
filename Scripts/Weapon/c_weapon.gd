@@ -1,5 +1,7 @@
 extends Node3D
 class_name C_Weapon
+## Weapon Controller Component which handles the feel and interaction of a given Weapon, governing
+## the interactions between each of the Subcomponents: Attack, Defend and Battery
 
 signal charge_weapon
 signal fire_weapon

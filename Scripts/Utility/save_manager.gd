@@ -1,5 +1,7 @@
 extends Node
 class_name G_Save_Manager
+## Global Save Manage which handles saving and loading the current Game State, but also retains
+## a central repository of the Game State data
 
 var game_data: R_Game_Data
 

@@ -1,11 +1,15 @@
 extends Node
 class_name C_Dungeon_Room_Effect
+## Dungeon Map Room Effect Data Component which manages data for the effect applied on each
+## room from Door Cards
 
 var dungeon_map_component: C_Dungeon_Map = null
 var dungeon_room_component: C_Dungeon_Rooms = null
 
+## Room Effect Dictionary Database Resource
 var database_resource: R_Dictionary_Database
 
+## Used to initialise the database
 func _ready() -> void:
 	database_resource = R_Dictionary_Database.new()
 
@@ -27,9 +31,11 @@ func get_context_data_by_room_id(room_id: int) -> Dictionary:
 	else:
 		return {}
 
+## Finds the Context Data index in the database list, returning a -1 if the Room doesn't have an entry
 func get_contex_data_index_by_room_id(room_id: int) -> int:
 	return database_resource.data.find_custom(func(entry: Dictionary): return entry.get("room_id", -1) == room_id)
 
+## Creates a new Room Context Entry
 func create_room_context(room_id: int, context_effect_id: String, door_id: int) -> Dictionary:
 	var room_context: Dictionary = {}
 
@@ -53,9 +59,11 @@ func create_room_context(room_id: int, context_effect_id: String, door_id: int) 
 
 	return new_context_data
 
+## Restore data from back up
 func restore_data(saved_map_data: R_Map_Data):
 	database_resource.restore_data(saved_map_data.active_context_list, saved_map_data.active_context_index_count)
 
+## Save data to back up
 func save_data():
 	var base_map_data: Map_Data = dungeon_map_component.map_data_resource
 

@@ -1,5 +1,7 @@
 extends Control
 class_name Room_Grid_Choice_Shape
+## Room Grid Choice Shape Controller which handles the behaviour of the chosen Room Shape representation
+## that's shown on screen to show where the shape will go.
 
 enum SHAPE_ROTATE_DIRECTION {
 	LEFT,
@@ -39,6 +41,7 @@ var shape_grid: Array[Array] = []
 var square_list: Array[Room_Grid_Map_Square] = []
 var square_position_list: Array[Vector2i] = []
 
+## Set initial variables
 func set_up_shape(initial_x: int, initial_y: int, shape_data_key: String, _square_width: float, _square_height: float, x_spacing: float, y_spacing: float, _full_grid_width: int, _full_grid_height: int):
 	if not GlobalVariables.room_shape_data.has(shape_data_key):
 		return
@@ -103,6 +106,7 @@ func rotate_shape(rotate_direction: SHAPE_ROTATE_DIRECTION):
 		
 		update_square_position(i)
 
+## Creates a new 2D Square that gets returned
 func add_square_to_shape(x: int, y: int, parent: Control) -> Room_Grid_Choice_Square:
 	var new_square: Room_Grid_Choice_Square = room_grid_choice_square.instantiate()
 	
@@ -127,10 +131,12 @@ func remove_square_from_shape(shape_index: int):
 	
 	square_shape.queue_free()
 
+## Update the Position of the entire shape
 func update_position():
 	for i in square_list.size():
 		update_square_position(i)
 
+## Update the Position of a single Square relative to the position of the current shape
 func update_square_position(square_index: int):
 	var square = square_list[square_index]
 	var local_shape_position = square_position_list[square_index]

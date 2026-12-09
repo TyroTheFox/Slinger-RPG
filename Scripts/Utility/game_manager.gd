@@ -1,5 +1,7 @@
 extends Node
 class_name G_Game_Manager
+## Global Game Manager that handles the Overall Game State, mainly transitioning between different
+## Game Screens
 
 var current_encounter: Dictionary = {}
 

@@ -1,5 +1,6 @@
 extends Resource
 class_name Room_Context_Data
+## Base Room Context Data Resource, representing a Door Card effect
 
 @export var id: int = -1
 @export var name: String = ""

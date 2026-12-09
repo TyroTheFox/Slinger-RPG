@@ -1,32 +1,5 @@
-res://Scenes/Game Scene/Battle Scene/battle_scene.tscn
-res://Scripts/Battle Scene/GUI/gui_damage_numbers_spawner.gd
-res://Scripts/Battle Scene/battle_scene.gd
-res://Scripts/Character/character_spawner.gd
-res://Scripts/Character/battle_character_spawner.gd
-res://Scenes/Character/player_character.tscn
-res://Scripts/Battle Scene/GUI/gui_energy.gd
-res://Scripts/Battle Scene/GUI/gui_hp_panel.gd
-res://Scripts/Character/Behaviour/bh_make_attack.gd
-res://Scripts/Character/Components/NPC Actions/npc_a_basic_attack.gd
-res://Scripts/Character/Components/NPC Actions/npc_action.gd
-res://Scripts/Character/Components/c_avatar_grid_movement.gd
-res://Scripts/Character/Components/c_avatar_grid_navigation.gd
-res://Scripts/Character/Components/c_hp_player.gd
-res://Scripts/Character/Components/c_hp_npc.gd
-res://Scripts/Character/GUI/gui_enemy_stat_box.gd
-res://Scripts/Character/c_npc_character.gd
-res://Scripts/Character/c_player_character.gd
-res://Scripts/global_variables.gd
-res://Scripts/Character/c_player_map_avatar.gd
 res://Scenes/Game Scene/Dungeon Map/Maps/map_test.tscn
-res://Scripts/Dungeon Map/room_map.gd
-res://Scripts/Dungeon Map/Component/c_dungeon_map.gd
-res://Scripts/Utility/save_manager.gd
-res://Scripts/Utility/Data/r_game_data.gd
-res://Scripts/Utility/Data/r_map_data.gd
-res://Scripts/Dungeon Map/Component/avatar/c_avatar_spawner.gd
+res://Themes/base_game_theme.tres
 res://Scenes/Game Scene/Dungeon Map/dungeon_map_scene.tscn
-res://Scripts/Dungeon Map/Component/avatar/c_avatar_interaction.gd
-res://Scripts/Dungeon Map/Component/avatar/c_player_avatar_controller.gd
-res://Scripts/Dungeon Map/Component/room/data/c_dungeon_doors.gd
-res://Scripts/Dungeon Map/Component/room/data/c_dungeon_random_encounter.gd
+res://Scripts/Dungeon Map/map_manager.gd
+res://Scripts/Dungeon Map/GUI/place_room_menu/gui_room_shape_menu_controller.gd

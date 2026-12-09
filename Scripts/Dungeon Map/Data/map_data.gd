@@ -1,5 +1,6 @@
 extends Resource
 class_name Map_Data
+## Map Data Resource that handles the Base Version of a Room Map to build the initial version from
 
 @export var name: String = ""
 @export var _room_grid: Array[Array]
@@ -10,6 +11,7 @@ var map_grid: Array[Array]
 var grid_x = 0
 var grid_y = 0
 
+## Converts the Room Data into a readable format
 func calculate_room_data() -> void:
 	grid_x = _room_grid.size()
 	

@@ -1,6 +1,13 @@
 extends Node3D
 class_name C_Room_Square
+## Map Room Square Controller Component that handles an individial Map Room Square object
+##
+## Map Room Square Controller Component that handles the representation of an individual
+## square on the rendered form of the 3D In-Game Dungeon Map the player walks around in.
+## Largely handles things like whether walls and doors are present, handling neighbours
+## that match colour and keeping track of it's Grid Position
 
+## The Colour of the Room
 @export var room_colour: GlobalVariables.room_colours = GlobalVariables.room_colours.NULL:
 	set(value):
 		room_colour = value
@@ -8,30 +15,34 @@ class_name C_Room_Square
 		
 		change_room_meshes_colour()
 
+## The Floor Mesh
 @onready var room_floor: C_Room_Mesh_Part = $floor
 
+## The Wall Controller Component
 @onready var walls: C_Room_Walls = $floor/walls
+## The Door Controller Component
 @onready var doors: C_Room_Doors = $floor/doors
-
+## The Square Data Component
 @onready var c_grid_room: C_Grid_Room = $C_Grid_Room
-
+## Dungeon Squares Data Component for getting Square Data when needed
 var dungeon_squares_component: C_Dungeon_Squares = null
-
+## List of Room Square IDs that are orthogonally adjacent and match this Square's colour
 var matching_neighbours: Array[int] = []
-
+## Current Square ID
 var square_id: int = -1:
 	set(value):
 		square_id = value
 		c_grid_room.square_id = value
-
+## Associated Room ID
 var room_id: int = -1
 
-# Called when the node enters the scene tree for the first time.
+# Called when the node enters the scene tree for the first time. Sets Initial Values
 func _ready() -> void:
 	c_grid_room.room_colour = room_colour
 	
 	change_room_meshes_colour()
 
+## Sets this Square's variables from a data, usually from Backed Up Data
 func set_variables_from_data(saved_room_grid_sqaure: Dictionary):
 	square_id = saved_room_grid_sqaure.id
 	room_id = saved_room_grid_sqaure.room_id
@@ -40,6 +51,7 @@ func set_variables_from_data(saved_room_grid_sqaure: Dictionary):
 
 	c_grid_room.restore_variables_from_data(saved_room_grid_sqaure.grid_room)
 
+## Changes the Colour of the 3D Mesh's for this Square
 func change_room_meshes_colour():
 	var colour_material = GlobalVariables.room_textures.get(room_colour)
 
@@ -47,6 +59,7 @@ func change_room_meshes_colour():
 	walls.update_materials(colour_material, 0)
 	doors.update_materials(colour_material, 0)
 
+## Calculates which Wall Meshes should be showing
 func calculate_room_walls():
 	var north_cell = dungeon_squares_component.get_square_grid_data_component(c_grid_room.north_cell)
 	var south_cell = dungeon_squares_component.get_square_grid_data_component(c_grid_room.south_cell)
@@ -58,6 +71,8 @@ func calculate_room_walls():
 	calculate_room_wall(east_cell, walls.east_wall)
 	calculate_room_wall(west_cell, walls.west_wall)
 
+## Checks whether a given Wall should be visible based on whether the given Room Square matches
+## this Square's colour. Also records that Sqaure as a Neighbour if it does match.
 func calculate_room_wall(cell: C_Grid_Room, wall: MeshInstance3D):
 	if cell and cell.room_colour == room_colour:
 		wall.visible = false
@@ -67,11 +82,13 @@ func calculate_room_wall(cell: C_Grid_Room, wall: MeshInstance3D):
 	else:
 		wall.visible = true
 
+## Checks if a given Room Square is already recorded as a Neightbour.
 func check_if_neighbour_already_recorded(cell: C_Grid_Room):
 	var found_index = matching_neighbours.find(cell.square_id)
 
 	return found_index != -1
 
+## Updates which walls should be visible.
 func update_wall_state(direction: GlobalVariables.cardinal_direction, new_state: bool):
 	match(direction):
 		GlobalVariables.cardinal_direction.NORTH:
@@ -83,6 +100,7 @@ func update_wall_state(direction: GlobalVariables.cardinal_direction, new_state:
 		GlobalVariables.cardinal_direction.EAST:
 			walls.east_wall.visible = new_state
 
+## Updates which doors should be visible
 func update_door_state(direction: GlobalVariables.cardinal_direction, new_state: bool):
 	match(direction):
 		GlobalVariables.cardinal_direction.NORTH:

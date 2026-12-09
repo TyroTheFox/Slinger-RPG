@@ -1,5 +1,6 @@
 extends Panel
 class_name GUI_Room_Card
+## GUI Controller for a Room Card, displaying each element and handling interaction
 
 signal card_selected
 
@@ -20,6 +21,7 @@ const room_grid_choice_shape_scene = preload("uid://qgmsfpj4wc44")
 
 var room_shape_instance: Room_Grid_Choice_Shape
 
+## Add the Room Shape to the Card
 func add_shape_to_card(colour: GlobalVariables.room_colours, shape_data_key: String) -> Room_Grid_Choice_Shape:
 	if not GlobalVariables.room_shape_data.has(shape_data_key):
 		return

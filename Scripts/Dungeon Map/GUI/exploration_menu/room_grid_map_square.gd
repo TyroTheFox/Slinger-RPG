@@ -1,5 +1,6 @@
 extends Control
 class_name Room_Grid_Map_Square
+## Room Grid Map Square that represents a single Square on the 2D Grid Map
 
 @onready var shape: Polygon2D = $shape
 @export var room_colour: GlobalVariables.room_colours = GlobalVariables.room_colours.NULL:
@@ -20,6 +21,7 @@ var full_grid_height: int = 0
 var full_space_width: float = 0
 var full_space_height: float = 0
 
+## Set initial variables
 func set_up(_grid_x: int, _grid_y: int, _square_width: float, _square_height: float, x_spacing: float, y_spacing: float, _full_grid_width: int, _full_grid_height: int):
 	grid_position.x = _grid_x
 	grid_position.y = _grid_y

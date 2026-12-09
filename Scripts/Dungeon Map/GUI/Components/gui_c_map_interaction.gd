@@ -1,5 +1,7 @@
 extends Node
 class_name GUI_C_Map_Interaction
+## Map Interaction Controller GUI Component that handles the Player's inputs and turns them
+## into actions
 
 @export var player_controls_component: C_Player_Controls
 @export var controls_active: bool = false:
@@ -16,12 +18,14 @@ func _ready() -> void:
 	if controls_active:
 		connect_control_events()
 
+## Connect all Player Input Signals to Actions
 func connect_control_events():
 	attempt_connect(player_controls_component.move, _on_choice_shape_move)
 	attempt_connect(player_controls_component.rotate_shape, _on_choice_shape_rotate)
 	attempt_connect(player_controls_component.confirm_choice, _on_choice_shape_confirm)
 	attempt_connect(player_controls_component.cancel_choice, _on_choice_shape_cancel)
 
+## Disconnects all Player Input Signals
 func disconnect_control_events():
 	attempt_disconnect(player_controls_component.move, _on_choice_shape_move)
 	attempt_disconnect(player_controls_component.rotate_shape, _on_choice_shape_rotate)
@@ -38,6 +42,7 @@ func attempt_disconnect(given_signal: Signal, function: Callable):
 	if given_signal.is_connected(function):
 		given_signal.disconnect(function)
 
+## Confirms the current Room Choice and add it to the Map
 func confirm_chosen_room_choice():
 	if not explortation_gui_controller.interaction_shape:
 		return
@@ -103,6 +108,7 @@ func check_choice_position_is_not_covering_existing_rooms(choice_position: Vecto
 
 	return not invalid_square_found
 
+## Check that the Player can actually reach the Room
 func check_choice_position_is_adjacent_to_a_traversable_room(choice_position: Vector2i, square_position_list: Array[Vector2i]):
 	var valid_square_found: bool = false
 	var dungeon_map_grid = explortation_gui_controller.map_data_node.room_grid
@@ -150,18 +156,22 @@ func check_choice_position_is_adjacent_to_a_traversable_room(choice_position: Ve
 
 	return valid_square_found
 
+## The Player moves the Choice Shape
 func _on_choice_shape_move(move_x: int, move_y: int):
 	if explortation_gui_controller.interaction_shape: 
 		explortation_gui_controller.interaction_shape.move_by(move_x, move_y)
 
+## The Player rotates the Choice Shape
 func _on_choice_shape_rotate(rotation_direction: Room_Grid_Choice_Shape.SHAPE_ROTATE_DIRECTION): 
 	if explortation_gui_controller.interaction_shape: 
 		explortation_gui_controller.interaction_shape.rotate_shape(rotation_direction)
 
+## The Player Confirms the current Choice Shape
 func _on_choice_shape_confirm():
 	if explortation_gui_controller.interaction_shape:
 		confirm_chosen_room_choice()
 
+## The Player Cancels the current Choice Shape
 func _on_choice_shape_cancel():
 	if explortation_gui_controller.interaction_shape:
 		var player_data = SaveManager.get_current_player_data_resource()
@@ -172,5 +182,6 @@ func _on_choice_shape_cancel():
 		get_tree().call_group("Exploration_GUI", "remove_shape_from_interaction_space")
 		get_tree().call_group("Exploration_GUI", "show_shape_card_menu")
 
+## Sets whether the Controls should be currently active
 func set_control_activation(state: bool):
 	controls_active = state

@@ -1,5 +1,7 @@
 extends Node3D
 class_name Room_Map
+## Top Level Controller for the Room Map that handles the creation of the 3D representation of the
+## Exploration Mode's level
 
 @export var room_scene: PackedScene
 
@@ -7,6 +9,7 @@ class_name Room_Map
 @onready var avatar_space: Node3D = $avatar_space
 @onready var interactable_space: Node3D = $interactable_space
 
+## Adds a new 3D Room to the Room Map
 func add_room(room_position: Vector2i, room_square_list: Array[Vector2i], colour: GlobalVariables.room_colours) -> Array[C_Room_Square]:
 	var room_squares: Array[C_Room_Square] = []
 
@@ -21,6 +24,7 @@ func add_room(room_position: Vector2i, room_square_list: Array[Vector2i], colour
 
 	return room_squares
 
+## Creates a new 3D Room Square to the Room Map
 func create_room_square(x: int, y: int, colour: GlobalVariables.room_colours) -> C_Room_Square:
 	var new_room: C_Room_Square = room_scene.instantiate()
 	grid_space.add_child(new_room)

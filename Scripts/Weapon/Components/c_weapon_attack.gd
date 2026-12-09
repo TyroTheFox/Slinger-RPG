@@ -1,5 +1,9 @@
 extends Node
 class_name C_Weapon_Attack
+## Weapon Attack Component which handles the Player's ability to make an Attack action using a base
+## weapon which can be modified based on the statistics of the weapon.
+##
+## This class largely handles the feel and use of the weapon
 
 signal charge_weapon
 signal fire_weapon

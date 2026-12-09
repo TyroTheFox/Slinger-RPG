@@ -1,12 +1,15 @@
 extends Node
 class_name GUI_C_Map_Overlay
+## Map Overlay Controller GUI Component that handles the 2D Representation of the Room Map
 
 const room_grid_square_scene = preload("uid://ch2el8blewc0m")
 
+## The Control Container for the 2D Room Map
 @export var grid_space: Control
 
 var explortation_gui_controller: Exploration_GUI_Controller = null
 
+## Build the 2D Room Map
 func process_room_data():
 	var map_room_grid = explortation_gui_controller.map_data_node.room_grid
 
@@ -33,6 +36,7 @@ func process_room_data():
 				var new_room_square = add_room_to_map(x, y, GlobalVariables.room_colours.NULL)
 				explortation_gui_controller.room_grid[x].push_back(new_room_square)
 
+## Adds a 2D Square to the 2D Room Map
 func add_room_to_map(x: int, y: int, colour: GlobalVariables.room_colours) -> Room_Grid_Map_Square:
 	var new_room: Room_Grid_Map_Square = room_grid_square_scene.instantiate()
 
