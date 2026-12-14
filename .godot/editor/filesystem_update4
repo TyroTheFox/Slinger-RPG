@@ -1,2 +1,16 @@
 res://Scenes/Game Scene/Dungeon Map/dungeon_map_scene.tscn
 res://Themes/base_game_theme.tres
+res://Scripts/Utility/signal_bus.gd
+res://Scripts/Utility/game_manager.gd
+res://Scripts/Dungeon Map/map_manager.gd
+res://Scenes/game_over_scene.tscn
+res://Scripts/Dungeon Map/Component/avatar/c_player_avatar_controller.gd
+res://Scripts/Dungeon Map/GUI/exploration_gui_controller.gd
+res://Scripts/Dungeon Map/Component/c_dungeon_map.gd
+res://Scripts/Dungeon Map/Component/room/data/c_dungeon_rooms.gd
+res://Scripts/Utility/player_manager.gd
+res://Scripts/Dungeon Map/Component/c_player_controls.gd
+res://Scripts/Dungeon Map/Component/avatar/c_avatar_interaction.gd
+res://Scripts/Dungeon Map/GUI/Components/gui_c_map_interaction.gd
+res://Scripts/global_variables.gd
+res://Scripts/Dungeon Map/Component/avatar/c_avatar_spawner.gd

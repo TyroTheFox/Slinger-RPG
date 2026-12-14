@@ -47,7 +47,7 @@ func _ready() -> void:
 	choice_space_gui_component.explortation_gui_controller = self
 	map_interaction_gui_component.explortation_gui_controller = self
 
-	map_manager.load_finished.connect(
+	GameManager.map_manager_load_finished.connect(
 		func(map_instance: Room_Map, map_data_component: C_Dungeon_Map): 
 			map_node = map_instance
 			map_data_node = map_data_component

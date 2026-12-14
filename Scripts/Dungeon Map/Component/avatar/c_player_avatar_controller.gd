@@ -11,7 +11,7 @@ var avatar_instance: C_Player_Map_Avatar
 
 # Called when the node enters the scene tree for the first time. Connects to the Map Manager Load Complete Signal
 func _ready() -> void:
-	map_manager.load_finished.connect(_on_map_load_complete)
+	GameManager.map_manager_load_finished.connect(_on_map_load_complete)
 
 ## When the map is complete, sets up the variables for the Player Avatar
 func _on_map_load_complete(map_instance: Room_Map, map_data_component: C_Dungeon_Map):

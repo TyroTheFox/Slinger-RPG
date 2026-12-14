@@ -3,7 +3,12 @@ class_name G_Game_Manager
 ## Global Game Manager that handles the Overall Game State, mainly transitioning between different
 ## Game Screens
 
+signal map_manager_progress_changed(progress)
+signal map_manager_load_finished(map_instance: Room_Map, map_data_component: C_Dungeon_Map)
+
 var current_encounter: Dictionary = {}
+
+var current_map: String = ""
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

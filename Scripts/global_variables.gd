@@ -29,9 +29,9 @@ const scene_list: Dictionary = {
 	screen_state.GAME_OVER: "uid://cmxvge7nkpy0v"
 }
 
-## A dictionary of each base map scene resource
-const map_scene_list: Dictionary = {
-	"test_map": "uid://by7naxq6i8tsr"
+# A Dictionary that holds all base Map Data objects
+const map_data_resources: Dictionary = {
+	"test_map": preload("uid://di6jst8w0kko7")
 }
 
 ## A dictionary for all the colour values for each of the possible Colours a room can be
@@ -73,6 +73,10 @@ const card_data: Dictionary = {
 ## A dictionary containing battle scene character scenes for the Player
 const player_battle_scene_characters = {
 	"test": preload("uid://bkyjwgxwfhbgx")
+}
+
+const player_dungeon_map_scene_characters = {
+	"test": preload("uid://nvamo3io8wk5")
 }
 
 ## A dictionary containing battle scene character scenes for the NPCs

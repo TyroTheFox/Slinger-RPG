@@ -15,8 +15,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_kts6d")
-try_again_scene = "dungeon_map"
-main_menu_scene = "main_menu"
 
 [node name="menu" type="Control" parent="." unique_id=1596814169]
 layout_mode = 1

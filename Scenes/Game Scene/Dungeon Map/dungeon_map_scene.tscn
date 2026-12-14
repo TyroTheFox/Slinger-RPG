@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://b2qeigjj2iii8" path="res://Scripts/Dungeon Map/Component/avatar/c_player_avatar_controller.gd" id="4_83ujs"]
 [ext_resource type="Script" uid="uid://beb5hmur3sxx8" path="res://Scripts/Dungeon Map/GUI/Components/gui_c_map_overlay.gd" id="5_4akb6"]
 [ext_resource type="Script" uid="uid://we6aqxed25xy" path="res://Scripts/Dungeon Map/Component/avatar/c_avatar_interaction.gd" id="5_adh23"]
-[ext_resource type="Script" uid="uid://dilb10xbvic8u" path="res://Scripts/Dungeon Map/Component/c_player_controls.gd" id="5_fwrd1"]
 [ext_resource type="Script" uid="uid://cxaehfpdjc7sn" path="res://Scripts/Dungeon Map/GUI/Components/gui_c_choice_space.gd" id="6_83ujs"]
 [ext_resource type="Script" uid="uid://c6hebkkitihu" path="res://Scripts/Dungeon Map/Component/room/data/c_dungeon_rooms.gd" id="6_llyv4"]
 [ext_resource type="Script" uid="uid://cdyj7ve1s71md" path="res://Scripts/Dungeon Map/GUI/place_room_menu/gui_place_room_menu.gd" id="6_yy5ta"]
@@ -17,12 +16,16 @@
 [ext_resource type="Script" uid="uid://cksbs15d5tw3a" path="res://Scripts/Dungeon Map/GUI/place_room_menu/gui_room_shape_menu_controller.gd" id="7_e5dlx"]
 [ext_resource type="Script" uid="uid://1v7v3a3iwfmu" path="res://Scripts/Dungeon Map/Component/c_dungeon_map.gd" id="7_j3csb"]
 [ext_resource type="Script" uid="uid://t8b8q1q1caxr" path="res://Scripts/Dungeon Map/Component/room/data/c_dungeon_doors.gd" id="8_gah4u"]
-[ext_resource type="Resource" uid="uid://di6jst8w0kko7" path="res://Assets/Room Data/map_data.tres" id="8_wi0yu"]
 [ext_resource type="Script" uid="uid://b7k5tswltrmi3" path="res://Scripts/Dungeon Map/Component/room/data/c_dungeon_room_effect.gd" id="9_gppe3"]
 [ext_resource type="Script" uid="uid://bf1fpagtaphx8" path="res://Scripts/Dungeon Map/Component/room/data/c_dungeon_random_encounter.gd" id="10_g7xdg"]
+[ext_resource type="Script" uid="uid://dbksjb5r6xl2a" path="res://Scripts/Dungeon Map/room_map.gd" id="13_kjn2t"]
 [ext_resource type="Script" uid="uid://biagjv7acty68" path="res://Scripts/Dungeon Map/GUI/use_door_card_menu_controller.gd" id="14_d84gk"]
+[ext_resource type="PackedScene" uid="uid://d3phn7lggeyed" path="res://Scenes/Game Scene/Dungeon Map/GUI/test_rooms.tscn" id="14_eskkg"]
 [ext_resource type="PackedScene" path="res://addons/debug_draw/debug_draw_3d.tscn" id="19_741bl"]
 [ext_resource type="Script" uid="uid://cau5gn35g427e" path="res://Scripts/Dungeon Map/GUI/place_room_menu/gui_card_menu.gd" id="19_cb8ir"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4xhbh"]
+size = Vector3(20, 0.1, 20)
 
 [sub_resource type="LabelSettings" id="LabelSettings_nwvx5"]
 font_size = 40
@@ -131,9 +134,6 @@ _data = {
 [node name="DungeonMapScene" type="Node3D" unique_id=1452895324 groups=["Exploration_Scene"]]
 script = ExtResource("1_g4mcj")
 
-[node name="c_player_controls" type="Node" parent="." unique_id=1842050177 groups=["Exploration_Scene"]]
-script = ExtResource("5_fwrd1")
-
 [node name="lighting" type="Node3D" parent="." unique_id=1574305629]
 transform = Transform3D(1, 0, 0, 0, 0.22997262, 0.9731971, 0, -0.9731971, 0.22997262, 0, 6.069296, 0)
 
@@ -143,15 +143,13 @@ transform = Transform3D(1, 0, 0, 0, 0.22997262, 0.9731971, 0, -0.9731971, 0.2299
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 14.976912, 0)
 
-[node name="map_manager" type="Node" parent="." unique_id=1717452496 node_paths=PackedStringArray("map_space", "dungeon_map_component") groups=["Map_Manager"]]
+[node name="map_manager" type="Node" parent="." unique_id=1717452496 groups=["Map_Manager"]]
 unique_name_in_owner = true
 script = ExtResource("4_3crl3")
-map_space = NodePath("../map_space")
-dungeon_map_component = NodePath("c_dungeon_map")
 
 [node name="c_dungeon_map" type="Node" parent="map_manager" unique_id=576061645 node_paths=PackedStringArray("dungeon_squares_component", "dungeon_rooms_component", "dungeon_doors_component", "dungeon_room_effect_component", "dungeon_random_encounter_component") groups=["Exploration_Scene"]]
+unique_name_in_owner = true
 script = ExtResource("7_j3csb")
-map_data_resource = ExtResource("8_wi0yu")
 dungeon_squares_component = NodePath("c_dungeon_squares")
 dungeon_rooms_component = NodePath("c_dungeon_rooms")
 dungeon_doors_component = NodePath("c_dungeon_doors")
@@ -181,11 +179,27 @@ script = ExtResource("4_83ujs")
 script = ExtResource("3_4akb6")
 player_avatar_scale = 0.5
 
-[node name="c_avatar_interaction" type="Node" parent="map_manager" unique_id=405780205 node_paths=PackedStringArray("player_controls_component") groups=["Exploration_Avatar"]]
+[node name="c_avatar_interaction" type="Node" parent="map_manager" unique_id=405780205 groups=["Exploration_Avatar"]]
 script = ExtResource("5_adh23")
-player_controls_component = NodePath("../../c_player_controls")
 
 [node name="map_space" type="Node3D" parent="." unique_id=1684458811]
+
+[node name="room_map" type="Node3D" parent="map_space" unique_id=1971341043 groups=["Room_Map"]]
+unique_name_in_owner = true
+script = ExtResource("13_kjn2t")
+room_scene = ExtResource("14_eskkg")
+
+[node name="floor" type="MeshInstance3D" parent="map_space/room_map" unique_id=289350002]
+mesh = SubResource("BoxMesh_4xhbh")
+
+[node name="grid_space" type="Node3D" parent="map_space/room_map" unique_id=52770159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5103955, 0)
+
+[node name="avatar_space" type="Node3D" parent="map_space/room_map" unique_id=653695371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)
+
+[node name="interactable_space" type="Node3D" parent="map_space/room_map" unique_id=86005437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)
 
 [node name="gui" type="Control" parent="." unique_id=1114532236 node_paths=PackedStringArray("map_overlay_gui_component", "choice_space_gui_component", "map_interaction_gui_component") groups=["Exploration_GUI"]]
 layout_mode = 3
@@ -314,9 +328,8 @@ script = ExtResource("6_83ujs")
 interaction_space = NodePath("../room_grid_overlay/interaction_space")
 metadata/_custom_type_script = "uid://cxaehfpdjc7sn"
 
-[node name="GUI_C_Map_Interaction" type="Node" parent="gui/place_room_menu" unique_id=177355012 node_paths=PackedStringArray("player_controls_component") groups=["Exploration_GUI"]]
+[node name="GUI_C_Map_Interaction" type="Node" parent="gui/place_room_menu" unique_id=177355012 groups=["Exploration_GUI"]]
 script = ExtResource("7_adh23")
-player_controls_component = NodePath("../../../c_player_controls")
 metadata/_custom_type_script = "uid://b8krhli2acm0t"
 
 [node name="backdrop" type="Panel" parent="gui/place_room_menu" unique_id=1563881551]

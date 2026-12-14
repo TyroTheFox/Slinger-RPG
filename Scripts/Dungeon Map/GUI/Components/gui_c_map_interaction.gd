@@ -3,7 +3,6 @@ class_name GUI_C_Map_Interaction
 ## Map Interaction Controller GUI Component that handles the Player's inputs and turns them
 ## into actions
 
-@export var player_controls_component: C_Player_Controls
 @export var controls_active: bool = false:
 	set(value):
 		if value:
@@ -20,17 +19,17 @@ func _ready() -> void:
 
 ## Connect all Player Input Signals to Actions
 func connect_control_events():
-	attempt_connect(player_controls_component.move, _on_choice_shape_move)
-	attempt_connect(player_controls_component.rotate_shape, _on_choice_shape_rotate)
-	attempt_connect(player_controls_component.confirm_choice, _on_choice_shape_confirm)
-	attempt_connect(player_controls_component.cancel_choice, _on_choice_shape_cancel)
+	attempt_connect(PlayerManager.move, _on_choice_shape_move)
+	attempt_connect(PlayerManager.rotate_shape, _on_choice_shape_rotate)
+	attempt_connect(PlayerManager.confirm_choice, _on_choice_shape_confirm)
+	attempt_connect(PlayerManager.cancel_choice, _on_choice_shape_cancel)
 
 ## Disconnects all Player Input Signals
 func disconnect_control_events():
-	attempt_disconnect(player_controls_component.move, _on_choice_shape_move)
-	attempt_disconnect(player_controls_component.rotate_shape, _on_choice_shape_rotate)
-	attempt_disconnect(player_controls_component.confirm_choice, _on_choice_shape_confirm)
-	attempt_disconnect(player_controls_component.cancel_choice, _on_choice_shape_cancel)
+	attempt_disconnect(PlayerManager.move, _on_choice_shape_move)
+	attempt_disconnect(PlayerManager.rotate_shape, _on_choice_shape_rotate)
+	attempt_disconnect(PlayerManager.confirm_choice, _on_choice_shape_confirm)
+	attempt_disconnect(PlayerManager.cancel_choice, _on_choice_shape_cancel)
 
 ## Double check that there is no existing connection before attempting to connect
 func attempt_connect(given_signal: Signal, function: Callable):

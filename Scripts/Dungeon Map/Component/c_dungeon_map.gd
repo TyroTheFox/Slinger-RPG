@@ -2,19 +2,20 @@ extends Node
 class_name C_Dungeon_Map
 ## Top Level Dungeon Map Data Component that handles the game's Dungeon Map data
 
-## Called with the Room Grid is updated
-signal room_data_updated(room_grid: Array[Array])
-## Called when the Room data in the Dungeon Rooms Component is updated
-signal room_list_updated(room_database: R_Dictionary_Database, square_list: Array[C_Room_Square])
+# ## Called with the Room Grid is updated
+# signal room_data_updated(room_grid: Array[Array])
+# ## Called when the Room data in the Dungeon Rooms Component is updated
+# signal room_list_updated(room_database: R_Dictionary_Database, square_list: Array[C_Room_Square])
 
-## Base Map Resource to build the initial data from
-@export var map_data_resource: Map_Data
 
 @export var dungeon_squares_component: C_Dungeon_Squares
 @export var dungeon_rooms_component: C_Dungeon_Rooms
 @export var dungeon_doors_component: C_Dungeon_Doors
 @export var dungeon_room_effect_component: C_Dungeon_Room_Effect
 @export var dungeon_random_encounter_component: C_Dungeon_Random_Encounter
+
+## Base Map Resource to build the initial data from
+var map_data_resource: Map_Data
 
 ## The 3D Room Map Component that handles the 3D representation of the In-Game Room Map
 var room_map_component: Room_Map = null
@@ -89,14 +90,16 @@ func recreate_map_data_from_saved_data():
 
 	dungeon_rooms_component.update_room_walls()
 	
-	room_data_updated.emit(room_grid)
-	room_list_updated.emit(dungeon_rooms_component.database_resource.data, dungeon_squares_component.square_list)
+	SignalBus.dungeon_map_room_updated.emit(room_grid)
+	SignalBus.dungeon_map_room_list_updated.emit(dungeon_rooms_component.database_resource.data, dungeon_squares_component.square_list)
 	
 	dungeon_doors_component.update_squares_with_doors()
 	dungeon_doors_component.check_if_attached_to_current_room()
 
 ## Creates Room Map data from the Base Map Resource object
 func create_map_data_from_base_map_resource():
+	map_data_resource = GlobalVariables.map_data_resources.get(SaveManager.get_current_map())
+
 	map_data_resource.calculate_room_data()
 	var room_map = map_data_resource.map_grid
 
@@ -116,8 +119,8 @@ func create_map_data_from_base_map_resource():
 	
 	update_room_squares()
 	dungeon_rooms_component.scan_room_grid_for_room_shapes()
-	room_data_updated.emit(room_grid)
-	room_list_updated.emit(dungeon_rooms_component.database_resource.data, dungeon_squares_component.square_list)
+	SignalBus.dungeon_map_room_data_updated.emit(room_grid)
+	SignalBus.dungeon_map_room_list_updated.emit(dungeon_rooms_component.database_resource.data, dungeon_squares_component.square_list)
 
 	save_game_data()
 
@@ -145,7 +148,7 @@ func add_room(room_position: Vector2i, room_square_list: Array[Vector2i], colour
 
 	dungeon_rooms_component.register_shapes_to_room_id(new_room_squares)
 
-	room_data_updated.emit(room_grid)
+	SignalBus.dungeon_map_room_data_updated.emit(room_grid)
 
 ## Adds a Door entry for a given room based on it's Grid Position
 func add_door_to_room(grid_position: Vector2i):

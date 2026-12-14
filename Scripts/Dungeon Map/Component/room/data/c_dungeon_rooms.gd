@@ -2,9 +2,6 @@ extends Node
 class_name C_Dungeon_Rooms
 ## Dungeom Map Room Data Component that manages data about each Room in the Map
 
-## Called when the Room Data is updated
-signal room_context_updated(room_data: Dictionary)
-
 var dungeon_map_component: C_Dungeon_Map = null
 
 ## Room Dictionary Database Resource for holding Room Data
@@ -417,7 +414,7 @@ func apply_room_context_card_effect(context_card_data: Dictionary, current_door_
 	database_resource.data[room_index].set("context_id", context.id)
 
 	# room_context_updated.emit(room_list[room_index])
-	room_context_updated.emit(database_resource.data[room_index])
+	SignalBus.dungeon_map_room_context_updated.emit(database_resource.data[room_index])
 
 ## Restores data from a back up.
 func restore_data(saved_map_data: R_Map_Data):

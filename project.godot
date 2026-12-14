@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GlobalVariables="*uid://124764edn61"
+SignalBus="*uid://dhhw03xxl22d2"
 BeehaveGlobalMetrics="*uid://c3ktl6ontsdt7"
 BeehaveGlobalDebugger="*uid://bl3ma400hpvsh"
 CrabbyConsole="*uid://kn25telrxoal"
