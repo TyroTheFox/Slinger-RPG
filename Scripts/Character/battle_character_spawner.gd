@@ -18,7 +18,7 @@ func spawn_character_from_current_encounter_data(mode: character_mode, character
 	match(mode):
 		character_mode.PLAYER:
 			character_name = GameManager.current_encounter.player_character
-			var player_scene: C_Player_Character = GlobalVariables.player_battle_scene_characters.get(character_name)
+			var player_scene: PackedScene = GlobalVariables.player_battle_scene_characters.get(character_name)
 			character_node = player_scene.instantiate()
 
 		character_mode.NPC:
@@ -27,7 +27,7 @@ func spawn_character_from_current_encounter_data(mode: character_mode, character
 			if character_name.size() == 0:
 				return
 	
-			var npc_scene: C_NPC_Character = GlobalVariables.npc_battle_scene_characters.get(character_name[0])
+			var npc_scene: PackedScene = GlobalVariables.npc_battle_scene_characters.get(character_name[0])
 			character_node = npc_scene.instantiate()
 	
 	character_space.add_child(character_node)

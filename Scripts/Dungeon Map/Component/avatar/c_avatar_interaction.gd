@@ -15,6 +15,8 @@ func _ready() -> void:
 	if controls_active:
 		connect_control_events()
 
+	PlayerManager.set_exploration_avatar_control_activation.connect(set_control_activation)
+
 ## Connects the control events to the input signals
 func connect_control_events():
 	PlayerManager.move.connect(_on_move)
@@ -26,7 +28,7 @@ func disconnect_control_events():
 
 ## Moves the Avatar based on the Player Input
 func _on_move(move_x: int, move_y: int):
-		get_tree().call_group("Exploration_Avatar", "move_avatar", Vector2i(move_x, move_y))
+	PlayerManager.move_exploration_avatar.emit(Vector2i(move_x, move_y))
 
 ## Sets whether the Controls react to Player Input
 func set_control_activation(state: bool):

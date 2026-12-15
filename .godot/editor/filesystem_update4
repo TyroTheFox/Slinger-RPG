@@ -1,16 +1,20 @@
 res://Scenes/Game Scene/Dungeon Map/dungeon_map_scene.tscn
 res://Themes/base_game_theme.tres
-res://Scripts/Dungeon Map/Component/room/data/r_dungeon_map.gd
-res://Scripts/Dungeon Map/Component/room/data/r_dungeon_rooms.gd
-res://Scripts/Dungeon Map/Component/room/data/r_dungeon_squares.gd
-res://Scripts/Dungeon Map/Component/room/data/r_dungeon_doors.gd
-res://Scripts/Dungeon Map/Component/room/data/r_dungeon_room_effect.gd
-res://Scripts/Dungeon Map/Component/room/data/r_dungeon_random_encounter.gd
-res://Scripts/Dungeon Map/map_manager.gd
-res://Scripts/global_variables.gd
-res://Scripts/Dungeon Map/Component/room/c_room_square.gd
-res://Scripts/Dungeon Map/dungeon_map_scene.gd
+res://Scripts/Dungeon Map/Component/avatar/c_player_avatar_controller.gd
 res://Scripts/Utility/game_manager.gd
 res://Scripts/Utility/signal_bus.gd
-res://Scripts/Dungeon Map/GUI/exploration_gui_controller.gd
-res://Scripts/Dungeon Map/Component/avatar/c_player_avatar_controller.gd
+res://Scripts/Dungeon Map/Component/room/data/r_dungeon_map.gd
+res://Scripts/Character/Components/c_avatar_grid_movement.gd
+res://Scripts/Dungeon Map/Component/room/data/r_dungeon_rooms.gd
+res://Scripts/Dungeon Map/GUI/Components/gui_c_map_interaction.gd
+res://Scripts/Dungeon Map/room_map.gd
+res://Scripts/Dungeon Map/dungeon_map_scene.gd
+res://Scripts/Utility/player_manager.gd
+res://Scripts/Character/c_player_map_avatar.gd
+res://Scripts/Utility/save_manager.gd
+res://Scripts/Dungeon Map/GUI/two_grid_pos_interaction_point.gd
+res://Scripts/Dungeon Map/GUI/use_door_card_menu_controller.gd
+res://Scripts/Dungeon Map/GUI/exploration_menu/gui_dungeon_map_menu.gd
+res://Scripts/Dungeon Map/GUI/place_room_menu/gui_place_room_menu.gd
+res://Scripts/Dungeon Map/Component/avatar/c_avatar_interaction.gd
+res://Scripts/Character/battle_character_spawner.gd

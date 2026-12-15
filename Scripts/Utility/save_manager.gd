@@ -3,6 +3,8 @@ class_name G_Save_Manager
 ## Global Save Manage which handles saving and loading the current Game State, but also retains
 ## a central repository of the Game State data
 
+signal save_game_data()
+
 var game_data: R_Game_Data
 
 func create_game_data(save_file_name: String):

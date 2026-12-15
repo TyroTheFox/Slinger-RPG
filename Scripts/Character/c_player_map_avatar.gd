@@ -14,6 +14,8 @@ func _ready() -> void:
 	avatar_grid_movement_component.player_map_avatar_component = self
 	avatar_grid_navigation_component.player_map_avatar_component = self
 
+	PlayerManager.change_exploration_avatar_camera_state.connect(change_current_camera_state)
+
 ## Sets up important variables to match that of the Grid Map system
 func set_up():
 	avatar_grid_movement_component.stopped.connect(update_ui_event_calls)
@@ -63,5 +65,5 @@ func get_room_position_is_in(grid_position: Vector2i) -> Dictionary:
 func update_ui_event_calls():
 	var current_room = get_current_room()
 
-	get_tree().call_group("Exploration_Scene", "update_player_position_data", current_room.id)
+	PlayerManager.update_player_position_data.emit(current_room.id)
 	

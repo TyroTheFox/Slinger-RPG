@@ -39,7 +39,14 @@ func _init() -> void:
 
 	dungeon_random_encounter_component.dungeon_map_component = self
 
-	# save_game_data()
+	SignalBus.room_map_add_room.connect(add_room)
+	SignalBus.dungeon_map_add_door_to_room.connect(add_door_to_room)
+	SignalBus.dungeon_map_update_room_context_display.connect(update_room_context_display)
+	SignalBus.dungeon_map_update_encounter_check_values.connect(update_encounter_check_values)
+	SignalBus.dungeon_map_perform_encounter_checks.connect(perform_encounter_checks)
+	SignalBus.dungeon_map_reset_encounter_die.connect(reset_encounter_die)
+
+	SaveManager.save_game_data.connect(save_game_data)
 
 ## Returns the Room List from Dungeon Rooms Component
 func get_room_list() -> Array[Dictionary]:
@@ -91,7 +98,7 @@ func recreate_map_data_from_saved_data():
 
 	dungeon_rooms_component.update_room_walls()
 	
-	SignalBus.dungeon_map_room_updated.emit(room_grid)
+	SignalBus.dungeon_map_room_data_updated.emit(room_grid)
 	SignalBus.dungeon_map_room_list_updated.emit(dungeon_rooms_component.database_resource.data, dungeon_squares_component.square_list)
 	
 	dungeon_doors_component.update_squares_with_doors()
@@ -135,6 +142,7 @@ func create_room_square(x: int, y: int, colour: GlobalVariables.room_colours) ->
 	return room_map_component.create_room_square(x, y, colour)
 
 ## Creates a new Room Entry
+## TODO: Decouple Room Map from Dungeon Map data?
 func add_room(room_position: Vector2i, room_square_list: Array[Vector2i], colour: GlobalVariables.room_colours):
 	var new_room_squares: Array[C_Room_Square] = room_map_component.add_room(room_position, room_square_list, colour)
 

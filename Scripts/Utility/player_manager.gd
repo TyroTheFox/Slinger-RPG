@@ -2,6 +2,11 @@ extends Node
 class_name G_Player_Manager
 ## Global Player Manager
 
+signal update_player_position_data(_current_room_id: int)
+signal set_exploration_avatar_control_activation(active: bool)
+signal move_exploration_avatar(move_vector: Vector2i)
+signal change_exploration_avatar_camera_state(new_state: bool)
+
 signal move(move_x: int, move_y: int)
 signal rotate_shape(rotation_direction: Room_Grid_Choice_Shape.SHAPE_ROTATE_DIRECTION)
 signal confirm_choice

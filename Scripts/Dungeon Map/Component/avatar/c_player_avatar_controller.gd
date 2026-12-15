@@ -12,6 +12,7 @@ var avatar_instance: C_Player_Map_Avatar
 # Called when the node enters the scene tree for the first time. Connects to the Map Manager Load Complete Signal
 func _ready() -> void:
 	GameManager.map_manager_load_finished.connect(_on_map_load_complete)
+	PlayerManager.move_exploration_avatar.connect(move_avatar)
 
 ## When the map is complete, sets up the variables for the Player Avatar
 func _on_map_load_complete(map_instance: Room_Map, map_data_component: R_Dungeon_Map):
@@ -23,11 +24,11 @@ func _on_map_load_complete(map_instance: Room_Map, map_data_component: R_Dungeon
 		avatar_instance = avatar_spawner.spawn_player_avatar(map_instance.avatar_space, map_default_spawn_position)
 		SaveManager.set_first_save_made_state(true)
 
-	if !map_data_component.room_data_updated.is_connected(_on_room_data_updated):
-		map_data_component.room_data_updated.connect(_on_room_data_updated)
+	if !SignalBus.dungeon_map_room_data_updated.is_connected(_on_room_data_updated):
+		SignalBus.dungeon_map_room_data_updated.connect(_on_room_data_updated)
 
-	if !map_data_component.room_list_updated.is_connected(_on_room_data_updated):
-		map_data_component.room_list_updated.connect(_on_room_list_updated)
+	if !SignalBus.dungeon_map_room_list_updated.is_connected(_on_room_data_updated):
+		SignalBus.dungeon_map_room_list_updated.connect(_on_room_list_updated)
 
 	avatar_instance.set_room_grid(map_data_component.room_grid)
 	avatar_instance.set_room_list(map_data_component.get_room_database(), map_data_component.get_squares_list())

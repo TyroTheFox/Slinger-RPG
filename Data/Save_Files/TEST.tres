@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="R_Game_Data" format=3]
 
-[ext_resource type="Script" path="res://Scripts/Utility/Data/r_map_data.gd" id="1_06lv8"]
-[ext_resource type="Script" path="res://Scripts/Utility/Data/r_player_data.gd" id="1_fyaoy"]
-[ext_resource type="Script" path="res://Scripts/Utility/Data/r_game_data.gd" id="2_06lv8"]
+[ext_resource type="Script" path="res://Scripts/Utility/Data/r_player_data.gd" id="1_rl0nn"]
+[ext_resource type="Script" path="res://Scripts/Utility/Data/r_map_data.gd" id="1_rqtu4"]
+[ext_resource type="Script" path="res://Scripts/Utility/Data/r_game_data.gd" id="2_rqtu4"]
 
-[sub_resource type="Resource" id="Resource_i4l12"]
-script = ExtResource("1_06lv8")
+[sub_resource type="Resource" id="Resource_sgiqr"]
+script = ExtResource("1_rqtu4")
 name = "test_map"
+player_grid_position = Vector2i(0, 7)
 room_grid = Array[Array]([[null, null, null, null, {
 "colour": 2,
 "grid_room": {
@@ -232,8 +233,8 @@ room_grid = Array[Array]([[null, null, null, null, {
 "matching_neighbours": Array[int]([12]),
 "room_id": 3
 }, null], [null, null, null, null, null, null, null, null, null, null]])
-full_grid_width = 10
-full_grid_height = 10
+full_grid_width = 10.0
+full_grid_height = 10.0
 square_list = Array[int]([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13])
 square_index_count = 14
 room_list = Array[Dictionary]([{
@@ -241,7 +242,7 @@ room_list = Array[Dictionary]([{
 "height": 4,
 "id": 0,
 "squares": [0, 1, 2, 3],
-"traversable": false,
+"traversable": true,
 "width": 1,
 "x": 0,
 "y": 4
@@ -392,18 +393,30 @@ current_success_threshold = 4
 current_critical_failure_threshold = 1
 current_rolls_per_encounter_check = 1
 
-[sub_resource type="Resource" id="Resource_bcgij"]
-script = ExtResource("1_fyaoy")
-name = "bloop"
+[sub_resource type="Resource" id="Resource_vu83i"]
+script = ExtResource("1_rl0nn")
+name = "TEST"
+room_shape_card_id_count = 1
+room_context_card_id_count = 1
+room_shape_cards = Array[Dictionary]([{
+"colour": 3,
+"id": 0,
+"name": "2x2+1x1"
+}])
+room_context_cards = Array[Dictionary]([{
+"id": 0,
+"name": "test"
+}])
 
 [resource]
-script = ExtResource("2_06lv8")
-name = "bloop"
+script = ExtResource("2_rqtu4")
+name = "TEST"
+first_save_made = true
 current_loaded_map = "test_map"
 current_map = "test_map"
 player_data_list = {
-"test": SubResource("Resource_bcgij")
+"test": SubResource("Resource_vu83i")
 }
 map_data_list = {
-"test_map": SubResource("Resource_i4l12")
+"test_map": SubResource("Resource_sgiqr")
 }

@@ -132,4 +132,4 @@ func face_toward_target_square():
 
 ## Declare the currently occupied room as Traversable, because the Player Character is standing in it
 func update_current_room_as_traversable():
-	get_tree().call_group("Exploration_Scene", "update_room_as_traversable_by_grid_position", grid_position)
+	SignalBus.dungeon_map_set_room_as_traversable.emit(grid_position)

@@ -8,22 +8,27 @@ class_name Dungeon_Map_Scene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	get_tree().call_group("Map_Avatar", "change_current_camera_state", true)
+	PlayerManager.change_exploration_avatar_camera_state.emit(true)
 	# explore_look_camera.current = true
 	map_manager.load_saved_scene("test_map")
-	# get_tree().call_group("Exploration_Scene", "save_game_data")
+
+	SignalBus.exploration_scene_switch_to_use_door_card_mode.connect(switch_to_use_door_card_mode)
+	SignalBus.exploration_scene_switch_to_explore_mode.connect(switch_back_to_explore_mode)
+	SignalBus.exploration_scene_switch_to_place_room_mode.connect(switch_to_place_room_mode)
+
+	PlayerManager.update_player_position_data.connect(update_player_position_data)
 
 func switch_to_lookdown_camera():
 	lookdown_camera.current = true
-	get_tree().call_group("Map_Avatar", "change_current_camera_state", false)
+	PlayerManager.change_exploration_avatar_camera_state.emit(false)
 
 func switch_to_explore_camera():
 	lookdown_camera.current = false
-	get_tree().call_group("Map_Avatar", "change_current_camera_state", true)
+	PlayerManager.change_exploration_avatar_camera_state.emit(true)
 
 func switch_to_place_room_mode():
 	# Switch Active Control Nodes
-	get_tree().call_group("Exploration_Avatar", "set_control_activation", false)
+	PlayerManager.set_exploration_avatar_control_activation.emit(false)
 	get_tree().call_group("Exploration_GUI", "set_control_activation", true)
 
 	get_tree().call_group("Exploration_GUI", "display_place_shape_overlay")
@@ -32,7 +37,7 @@ func switch_to_place_room_mode():
 	menu.hide_add_room_button()
 
 func switch_to_use_door_card_mode(door_data: Dictionary):
-	get_tree().call_group("Exploration_Avatar", "set_control_activation", false)
+	PlayerManager.set_exploration_avatar_control_activation.emit(false)
 
 	get_tree().call_group("Exploration_GUI", "display_use_door_card_overlay")
 	get_tree().call_group("Exploration_GUI", "set_current_door_data", door_data)
@@ -40,10 +45,10 @@ func switch_to_use_door_card_mode(door_data: Dictionary):
 	menu.hide_add_room_button()
 
 func switch_back_to_explore_mode():
-	get_tree().call_group("Exploration_Scene", "save_game_data")
+	SaveManager.save_game_data.emit()
 
 	# Switch Active Control Nodes
-	get_tree().call_group("Exploration_Avatar", "set_control_activation", true)
+	PlayerManager.set_exploration_avatar_control_activation.emit(true)
 	get_tree().call_group("Exploration_GUI", "set_control_activation", false)
 
 	# Hide UI
@@ -56,7 +61,7 @@ func switch_back_to_explore_mode():
 
 func update_player_position_data(_current_room_id: int):
 	get_tree().call_group("Exploration_GUI", "check_if_attached_to_current_room")
-	get_tree().call_group("Exploration_Scene", "update_room_context_display")
+	SignalBus.dungeon_map_update_room_context_display.emit()
 
-	get_tree().call_group("Exploration_Scene", "update_encounter_check_values")
-	get_tree().call_group("Exploration_Scene", "perform_encounter_checks")
+	SignalBus.dungeon_map_update_encounter_check_values.emit()
+	SignalBus.dungeon_map_perform_encounter_checks.emit()

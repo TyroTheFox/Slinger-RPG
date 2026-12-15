@@ -50,7 +50,7 @@ func _on_context_room_card_pressed(return_data: Dictionary):
 
 	var used_room_data = player_data.get_room_context_card_by_id(room_context_id)
 
-	get_tree().call_group("Exploration_Scene", "switch_back_to_explore_mode")
+	SignalBus.exploration_scene_switch_to_explore_mode.emit()
 
 	get_tree().call_group(
 		"Exploration_GUI", "apply_room_context_card_effect", 
@@ -64,7 +64,7 @@ func set_current_door_data(door_data: Dictionary):
 
 func _on_close_menu_button_pressed() -> void:
 	current_door_data = {}
-	get_tree().call_group("Exploration_Scene", "switch_back_to_explore_mode")
+	SignalBus.exploration_scene_switch_to_explore_mode.emit()
 
 func show_context_card_menu():
 	card_menu.expand()

@@ -23,6 +23,8 @@ func _init() -> void:
 
 	database_resource = R_Dictionary_Database.new()
 
+	SignalBus.dungeon_map_set_room_as_traversable.connect(update_room_as_traversable_by_grid_position)
+
 ## Returns Room Data according to a Room ID. Returns a -1 if it doesn't exist.
 func get_room_data_by_id(id: int) -> Dictionary:
 	return database_resource.get_data_by_id(id)

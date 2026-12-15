@@ -36,7 +36,7 @@ func set_up(pos_1: Vector3, pos_2: Vector3, data: Dictionary):
 	ui_target.position.z = half_y
 
 func _on_use_door_card_button_pressed() -> void:
-	get_tree().call_group("Exploration_Scene", "switch_to_use_door_card_mode", door_data)
+	SignalBus.exploration_scene_switch_to_use_door_card_mode.emit(door_data)
 
 ## Sets whether the GUI element is visible
 func set_gui_space_visibility(_visible: bool) -> void:
