@@ -1,8 +1,8 @@
-extends Node
-class_name C_Dungeon_Squares
+extends Resource
+class_name R_Dungeon_Squares
 ## Dungeom Map Room Square Data Component that manages data about each individual square on the Grid Map
 
-var dungeon_map_component: C_Dungeon_Map = null
+var dungeon_map_component: R_Dungeon_Map = null
 
 ## Room Square list containing all the Squares on the map in a linear list.
 var square_list: Array[C_Room_Square] = []
@@ -10,7 +10,7 @@ var square_list: Array[C_Room_Square] = []
 var square_index_count: int = 0
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func _init() -> void:
 	CrabbyConsole.add_custom_command("print_square_list", func(): print(square_list))
 	CrabbyConsole.add_custom_command("print_square_count", func(): print(square_list.size()))
 

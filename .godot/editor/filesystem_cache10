@@ -1,5 +1,5 @@
 6d3b77f294a95ad2bb592a87da89201d
-::res://::1797258822
+::res://::1797293161
 icon.svg::CompressedTexture2D::6466356230186464222::1789160297::1789160297::1::::<><><>0<>0<>f02122ae3f62802a2799b88c52a8d9ba<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 README.md::TextFile::-1::1789160297::0::1::::<><><>0<>0<><>::
 ::res://addons/::1794856058
@@ -190,16 +190,17 @@ main_menu_game_name.tres::LabelSettings::1290014733517835828::1790273697::0::1::
 max_hp.tres::LabelSettings::1306346174029376003::1790273697::0::1::::<><><>0<>0<><>::
 seperator.tres::LabelSettings::3493664335883554303::1790273697::0::1::::<><><>0<>0<><>::
 ::res://Data/::1791931817
-::res://Data/Save_Files/::1796780807
+::res://Data/Save_Files/::1797259465
 bloop.tres::Resource/R_Game_Data::-1::1796343715::0::1::::<><><>0<>0<><>::res://Scripts/Utility/Data/r_map_data.gd<>res://Scripts/Utility/Data/r_player_data.gd<>res://Scripts/Utility/Data/r_game_data.gd
 bool.tres::Resource/R_Game_Data::-1::1796343942::0::1::::<><><>0<>0<><>::
 boop.tres::Resource/R_Game_Data::-1::1796323619::0::1::::<><><>0<>0<><>::res://Scripts/Utility/Data/r_player_data.gd<>res://Scripts/Utility/Data/r_map_data.gd<>res://Scripts/Utility/Data/r_game_data.gd
+Jim.tres::Resource/R_Game_Data::-1::1797259531::0::1::::<><><>0<>0<><>::res://Scripts/Utility/Data/r_map_data.gd<>res://Scripts/Utility/Data/r_player_data.gd<>res://Scripts/Utility/Data/r_game_data.gd
 jim.tres::Resource/R_Game_Data::-1::1796780896::0::1::::<><><>0<>0<><>::res://Scripts/Utility/Data/r_player_data.gd<>res://Scripts/Utility/Data/r_map_data.gd<>res://Scripts/Utility/Data/r_game_data.gd
 potato.tres::Resource/R_Game_Data::-1::1796779685::0::1::::<><><>0<>0<><>::res://Scripts/Utility/Data/r_map_data.gd<>res://Scripts/Utility/Data/r_player_data.gd<>res://Scripts/Utility/Data/r_game_data.gd
 Potato.tres::Resource/R_Game_Data::-1::1796779685::0::1::::<><><>0<>0<><>::res://Scripts/Utility/Data/r_player_data.gd<>res://Scripts/Utility/Data/r_map_data.gd<>res://Scripts/Utility/Data/r_game_data.gd
 Test.tres::Resource/R_Game_Data::-1::1796780807::0::1::::<><><>0<>0<><>::res://Scripts/Utility/Data/r_map_data.gd<>res://Scripts/Utility/Data/r_player_data.gd<>res://Scripts/Utility/Data/r_game_data.gd
-::res://Scenes/::1796257731
-game_over_scene.tscn::PackedScene::5663874211129274623::1790464247::0::1::::<><><>0<>0<><>::uid://d3vtesoiux7ty::::res://Scripts/game_over_scene.gd
+::res://Scenes/::1797260225
+game_over_scene.tscn::PackedScene::5663874211129274623::1797260225::0::1::::<><><>0<>0<><>::uid://d3vtesoiux7ty::::res://Scripts/game_over_scene.gd
 loading_screen.tscn::PackedScene::6118855192661989908::1790273697::0::1::::<><><>0<>0<><>::uid://raisw2tdt1td::::res://Scripts/Utility/loading_screen.gd
 main_menu.tscn::PackedScene::9185691935609740098::1796257731::0::1::::<><><>0<>0<><>::uid://gsu6r5aleafy::::res://Scripts/Menus/main_menu_scene.gd<>uid://sm5mbo8sqqqu::::res://Assets/UI/main_menu_game_name.tres
 ::res://Scenes/Character/::1796779685
@@ -214,8 +215,8 @@ gui_room_context_card.tscn::PackedScene::3728592266002553885::1794691086::0::1::
 battle_scene.tscn::PackedScene::1732684359558029941::1796779685::0::1::::<><><>0<>0<><>::uid://crhnbf1rreywk::::res://Scripts/Battle Scene/battle_scene.gd<>uid://5q7uxluk4oge::::res://Scripts/Character/battle_character_spawner.gd<>uid://evpctpahkwj1::::res://Assets/UI/hp_label.tres<>uid://iytnkyne52qv::::res://Scripts/Battle Scene/GUI/gui_battle_scene.gd<>uid://i4cjsu0w8xir::::res://Scripts/Battle Scene/GUI/gui_hp_panel.gd<>uid://bti2ekamqe6mx::::res://Assets/UI/current_hp.tres<>uid://bp1me2g8ufump::::res://Assets/UI/seperator.tres<>uid://su2lig7mi7pf::::res://Assets/UI/max_hp.tres<>uid://8o8qkbnx02kp::::res://Scripts/Battle Scene/GUI/gui_charge.gd<>uid://n7mbt1w8qvsg::::res://Scripts/Battle Scene/GUI/gui_energy.gd
 ::res://Scenes/Game Scene/Battle Scene/GUI/::1790874081
 damage_number.tscn::PackedScene::7197236918467912177::1790273697::0::1::::<><><>0<>0<><>::uid://dcbcusr5sj8wa::::res://Assets/UI/damage_label.tres
-::res://Scenes/Game Scene/Dungeon Map/::1796780964
-dungeon_map_scene.tscn::PackedScene::4383349217085654817::1796780964::0::1::::<><><>0<>0<><>::uid://cunaa1b03j1we::::res://Scripts/Dungeon Map/dungeon_map_scene.gd<>uid://ebgh3dycrmif::::res://Scripts/Dungeon Map/GUI/exploration_menu/gui_dungeon_map_menu.gd<>uid://bit10utepq1c6::::res://Scripts/Dungeon Map/Component/avatar/c_avatar_spawner.gd<>uid://cvy08424nt0ny::::res://Scripts/Dungeon Map/GUI/exploration_gui_controller.gd<>uid://jyqegysse47p::::res://Scripts/Dungeon Map/map_manager.gd<>uid://b2qeigjj2iii8::::res://Scripts/Dungeon Map/Component/avatar/c_player_avatar_controller.gd<>uid://beb5hmur3sxx8::::res://Scripts/Dungeon Map/GUI/Components/gui_c_map_overlay.gd<>uid://we6aqxed25xy::::res://Scripts/Dungeon Map/Component/avatar/c_avatar_interaction.gd<>uid://dilb10xbvic8u::::res://Scripts/Dungeon Map/Component/c_player_controls.gd<>uid://cxaehfpdjc7sn::::res://Scripts/Dungeon Map/GUI/Components/gui_c_choice_space.gd<>uid://c6hebkkitihu::::res://Scripts/Dungeon Map/Component/room/data/c_dungeon_rooms.gd<>uid://cdyj7ve1s71md::::res://Scripts/Dungeon Map/GUI/place_room_menu/gui_place_room_menu.gd<>uid://b8krhli2acm0t::::res://Scripts/Dungeon Map/GUI/Components/gui_c_map_interaction.gd<>uid://d3a75phe68a40::::res://Scripts/Dungeon Map/Component/room/data/c_dungeon_squares.gd<>uid://cksbs15d5tw3a::::res://Scripts/Dungeon Map/GUI/place_room_menu/gui_room_shape_menu_controller.gd<>uid://1v7v3a3iwfmu::::res://Scripts/Dungeon Map/Component/c_dungeon_map.gd<>uid://t8b8q1q1caxr::::res://Scripts/Dungeon Map/Component/room/data/c_dungeon_doors.gd<>uid://di6jst8w0kko7::::res://Assets/Room Data/map_data.tres<>uid://b7k5tswltrmi3::::res://Scripts/Dungeon Map/Component/room/data/c_dungeon_room_effect.gd<>uid://bf1fpagtaphx8::::res://Scripts/Dungeon Map/Component/room/data/c_dungeon_random_encounter.gd<>uid://biagjv7acty68::::res://Scripts/Dungeon Map/GUI/use_door_card_menu_controller.gd<>res://addons/debug_draw/debug_draw_3d.tscn<>uid://cau5gn35g427e::::res://Scripts/Dungeon Map/GUI/place_room_menu/gui_card_menu.gd
+::res://Scenes/Game Scene/Dungeon Map/::1797264422
+dungeon_map_scene.tscn::PackedScene::4383349217085654817::1797264422::0::1::::<><><>0<>0<><>::uid://cunaa1b03j1we::::res://Scripts/Dungeon Map/dungeon_map_scene.gd<>uid://ebgh3dycrmif::::res://Scripts/Dungeon Map/GUI/exploration_menu/gui_dungeon_map_menu.gd<>uid://bit10utepq1c6::::res://Scripts/Dungeon Map/Component/avatar/c_avatar_spawner.gd<>uid://cvy08424nt0ny::::res://Scripts/Dungeon Map/GUI/exploration_gui_controller.gd<>uid://jyqegysse47p::::res://Scripts/Dungeon Map/map_manager.gd<>uid://b2qeigjj2iii8::::res://Scripts/Dungeon Map/Component/avatar/c_player_avatar_controller.gd<>uid://beb5hmur3sxx8::::res://Scripts/Dungeon Map/GUI/Components/gui_c_map_overlay.gd<>uid://we6aqxed25xy::::res://Scripts/Dungeon Map/Component/avatar/c_avatar_interaction.gd<>uid://cxaehfpdjc7sn::::res://Scripts/Dungeon Map/GUI/Components/gui_c_choice_space.gd<>uid://c6hebkkitihu::::res://Scripts/Dungeon Map/Component/room/data/c_dungeon_rooms.gd<>uid://cdyj7ve1s71md::::res://Scripts/Dungeon Map/GUI/place_room_menu/gui_place_room_menu.gd<>uid://b8krhli2acm0t::::res://Scripts/Dungeon Map/GUI/Components/gui_c_map_interaction.gd<>uid://d3a75phe68a40::::res://Scripts/Dungeon Map/Component/room/data/c_dungeon_squares.gd<>uid://cksbs15d5tw3a::::res://Scripts/Dungeon Map/GUI/place_room_menu/gui_room_shape_menu_controller.gd<>uid://1v7v3a3iwfmu::::res://Scripts/Dungeon Map/Component/c_dungeon_map.gd<>uid://t8b8q1q1caxr::::res://Scripts/Dungeon Map/Component/room/data/c_dungeon_doors.gd<>uid://b7k5tswltrmi3::::res://Scripts/Dungeon Map/Component/room/data/c_dungeon_room_effect.gd<>uid://bf1fpagtaphx8::::res://Scripts/Dungeon Map/Component/room/data/c_dungeon_random_encounter.gd<>uid://dbksjb5r6xl2a::::res://Scripts/Dungeon Map/room_map.gd<>uid://biagjv7acty68::::res://Scripts/Dungeon Map/GUI/use_door_card_menu_controller.gd<>uid://d3phn7lggeyed::::res://Scenes/Game Scene/Dungeon Map/GUI/test_rooms.tscn<>res://addons/debug_draw/debug_draw_3d.tscn<>uid://cau5gn35g427e::::res://Scripts/Dungeon Map/GUI/place_room_menu/gui_card_menu.gd
 ::res://Scenes/Game Scene/Dungeon Map/GUI/::1795981015
 room_grid_choice_shape.tscn::PackedScene::1136168799173720031::1792768366::0::1::::<><><>0<>0<><>::uid://7lsfyavoo7gi::::res://Scripts/Dungeon Map/GUI/place_room_menu/room_grid_choice_shape.gd
 room_grid_choice_square.tscn::PackedScene::747104438927083033::1792768373::0::1::::<><><>0<>0<><>::uid://dgrgmqkvbdyr6::::res://Scripts/Dungeon Map/GUI/place_room_menu/room_grid_choice_square.gd
@@ -229,7 +230,7 @@ test_lemon.tscn::PackedScene::3978954527312159918::1790273697::0::1::::<><><>0<>
 weapon.tscn::PackedScene::3741717743862486427::1790273697::0::1::::<><><>0<>0<><>::uid://ccltg50x0ydkj::::res://Scripts/Weapon/c_weapon.gd<>uid://p3nw4xoh6w7p::::res://Scripts/Weapon/Components/c_weapon_attack.gd<>uid://gtvvrierjk44::::res://Scripts/Weapon/Components/c_weapon_defend.gd<>uid://brelykxx8deqd::::res://Scripts/Weapon/Components/c_weapon_battery.gd<>uid://1oxbw1f866fg::::res://Scripts/Weapon/Components/c_projectile_attack_animation.gd<>uid://bwxo2gqxcd2x3::::res://Scenes/Weapons/test_lemon.tscn
 ::res://Scripts/::1796779685
 game_over_scene.gd::GDScript::9169063339256363798::1796779685::0::1::::Game_Over_Scene<>Control<><>0<>0<><>::
-global_variables.gd::GDScript::55366698392738852::1796779685::0::1::::Global_Variables<>Node<><>0<>0<><>::
+global_variables.gd::GDScript::55366698392738852::1797264091::0::1::::Global_Variables<>Node<><>0<>0<><>::
 ::res://Scripts/Battle Scene/::1796779685
 battle_scene.gd::GDScript::5981293763788011174::1796779685::0::1::::Battle_Scene<>Node<><>0<>0<><>::
 ::res://Scripts/Battle Scene/Component/::1796779685
@@ -259,21 +260,20 @@ npc_a_basic_attack.gd::GDScript::4610534181621567120::1796779685::0::1::::NPC_A_
 gui_enemy_stat_box.gd::GDScript::6885072277162043732::1796779685::0::1::::GUI_Enemy_Stat_Box<>Control<><>0<>0<><>::
 ::res://Scripts/Dungeon Map/::1796779685
 dungeon_map_scene.gd::GDScript::6203456519275222592::1796779685::0::1::::Dungeon_Map_Scene<>Node3D<><>0<>0<><>::
-map_manager.gd::GDScript::682223626957099459::1796779685::0::1::::Map_Manager<>Node<><>0<>0<><>::
+map_manager.gd::GDScript::682223626957099459::1797264218::0::1::::Map_Manager<>Node<><>0<>0<><>::
 room_map.gd::GDScript::7251203749955102602::1796779685::0::1::::Room_Map<>Node3D<><>0<>0<><>::
-::res://Scripts/Dungeon Map/Component/::1796779685
-c_dungeon_map.gd::GDScript::1870243784802184432::1796779685::0::1::::C_Dungeon_Map<>Node<><>0<>0<><>::
-c_player_controls.gd::GDScript::7743589451800585070::1796779685::0::1::::C_Player_Controls<>Node<><>0<>0<><>::
+::res://Scripts/Dungeon Map/Component/::1797261421
+c_dungeon_map.gd::GDScript::1870243784802184432::1797264110::0::1::::C_Dungeon_Map<>Node<><>0<>0<><>::
 ::res://Scripts/Dungeon Map/Component/avatar/::1796779685
-c_avatar_interaction.gd::GDScript::1554295173919663206::1796779685::0::1::::C_Avatar_Interaction<>Node<><>0<>0<><>::
-c_avatar_spawner.gd::GDScript::2988778976804778875::1796779685::0::1::::C_Avatar_Spawner<>Node<><>0<>0<><>::
-c_player_avatar_controller.gd::GDScript::4314806989795901345::1796779685::0::1::::C_Player_Avatar_Controller<>Node<><>0<>0<><>::
+c_avatar_interaction.gd::GDScript::1554295173919663206::1797261188::0::1::::C_Avatar_Interaction<>Node<><>0<>0<><>::
+c_avatar_spawner.gd::GDScript::2988778976804778875::1797262417::0::1::::C_Avatar_Spawner<>Node<><>0<>0<><>::
+c_player_avatar_controller.gd::GDScript::4314806989795901345::1797260330::0::1::::C_Player_Avatar_Controller<>Node<><>0<>0<><>::
 ::res://Scripts/Dungeon Map/Component/room/::1796779685
 c_room_square.gd::GDScript::1861655590329440294::1796779685::0::1::::C_Room_Square<>Node3D<><>0<>0<><>::
 ::res://Scripts/Dungeon Map/Component/room/data/::1796779685
 c_dungeon_doors.gd::GDScript::1401833024498523983::1796779685::0::1::::C_Dungeon_Doors<>Node<><>0<>0<><>::
 c_dungeon_random_encounter.gd::GDScript::2791369105493920931::1796779685::0::1::::C_Dungeon_Random_Encounter<>Node<><>0<>0<><>::
-c_dungeon_rooms.gd::GDScript::204805628214098170::1796779685::0::1::::C_Dungeon_Rooms<>Node<><>0<>0<><>::
+c_dungeon_rooms.gd::GDScript::204805628214098170::1797260885::0::1::::C_Dungeon_Rooms<>Node<><>0<>0<><>::
 c_dungeon_room_effect.gd::GDScript::4654963877449784180::1796779685::0::1::::C_Dungeon_Room_Effect<>Node<><>0<>0<><>::
 c_dungeon_squares.gd::GDScript::9126546989418232875::1796779685::0::1::::C_Dungeon_Squares<>Node<><>0<>0<><>::
 c_grid_room.gd::GDScript::3777837863140008279::1796779685::0::1::::C_Grid_Room<>Node<><>0<>0<><>::
@@ -287,12 +287,12 @@ map_data.gd::GDScript::3527238990753984578::1796779685::0::1::::Map_Data<>Resour
 room_context_data.gd::GDScript::8122075688692007258::1796779685::0::1::::Room_Context_Data<>Resource<><>0<>0<><>::
 room_grid_shape_data.gd::GDScript::5019359884856777821::1796779685::0::1::::Room_Grid_Shape_Data<>Resource<><>0<>0<><>::
 ::res://Scripts/Dungeon Map/GUI/::1796779685
-exploration_gui_controller.gd::GDScript::6297930572122989182::1796779685::0::1::::Exploration_GUI_Controller<>Control<><>0<>0<><>::
+exploration_gui_controller.gd::GDScript::6297930572122989182::1797260375::0::1::::Exploration_GUI_Controller<>Control<><>0<>0<><>::
 two_grid_pos_interaction_point.gd::GDScript::1260411807415042809::1796779685::0::1::::Two_Grid_Pos_Interaction_Point<>Node3D<><>0<>0<><>::
 use_door_card_menu_controller.gd::GDScript::2948312959326645591::1796779685::0::1::::Use_Door_Card_Menu_Controller<>Control<><>0<>0<><>::
 ::res://Scripts/Dungeon Map/GUI/Components/::1796779685
 gui_c_choice_space.gd::GDScript::6387440425526613553::1796779685::0::1::::GUI_C_Choice_Space<>Node<><>0<>0<><>::
-gui_c_map_interaction.gd::GDScript::4724341582065268357::1796779685::0::1::::GUI_C_Map_Interaction<>Node<><>0<>0<><>::
+gui_c_map_interaction.gd::GDScript::4724341582065268357::1797261223::0::1::::GUI_C_Map_Interaction<>Node<><>0<>0<><>::
 gui_c_map_overlay.gd::GDScript::2671075108326463099::1796779685::0::1::::GUI_C_Map_Overlay<>Node<><>0<>0<><>::
 ::res://Scripts/Dungeon Map/GUI/exploration_menu/::1796779685
 gui_dungeon_map_menu.gd::GDScript::283198031202144813::1796779685::0::1::::GUI_Dungeon_Map_Menu<>Control<><>0<>0<><>::
@@ -307,13 +307,14 @@ room_grid_choice_shape.gd::GDScript::2269854248084858180::1796779685::0::1::::Ro
 room_grid_choice_square.gd::GDScript::7615876122987244169::1796779685::0::1::::Room_Grid_Choice_Square<>Room_Grid_Map_Square<><>0<>0<><>::
 ::res://Scripts/Menus/::1796779685
 main_menu_scene.gd::GDScript::459562500123593362::1796779685::0::1::::Main_Menu_Scene<>Control<><>0<>0<><>::
-::res://Scripts/Utility/::1796779685
+::res://Scripts/Utility/::1797259856
 dice_roller.gd::GDScript::1792734237578284497::1796779685::0::1::::Dice_Roller<>Node<><>0<>0<><>::
-game_manager.gd::GDScript::5764755222888934786::1796779685::0::1::::G_Game_Manager<>Node<><>0<>0<><>::
+game_manager.gd::GDScript::5764755222888934786::1797263882::0::1::::G_Game_Manager<>Node<><>0<>0<><>::
 loading_screen.gd::GDScript::1193729420170452313::1796779685::0::1::::Loading_Screen<>CanvasLayer<><>0<>0<><>::
-player_manager.gd::GDScript::609665110845995202::1796779685::0::1::::G_Player_Manager<>Node<><>0<>0<><>::
+player_manager.gd::GDScript::609665110845995202::1797261267::0::1::::G_Player_Manager<>Node<><>0<>0<><>::
 save_manager.gd::GDScript::7596357758074401204::1796779685::0::1::::G_Save_Manager<>Node<><>0<>0<><>::
 scene_manager.gd::GDScript::3690260888993293773::1796779685::0::1::::G_Scene_Manager<>Node<><>0<>0<><>::
+signal_bus.gd::GDScript::7666416526757545493::1797262581::0::1::::G_Signal_Bus<>Node<><>0<>0<><>::
 ::res://Scripts/Utility/Data/::1796779685
 r_dictionary_database.gd::GDScript::3833904529850028628::1796779685::0::1::::R_Dictionary_Database<>Resource<><>0<>0<><>::
 r_game_data.gd::GDScript::7341745340190852113::1796779685::0::1::::R_Game_Data<>Resource<><>0<>0<><>::
@@ -326,5 +327,5 @@ c_projectile_attack_animation.gd::GDScript::1855210695724361044::1796779685::0::
 c_weapon_attack.gd::GDScript::1111465399410382223::1796779685::0::1::::C_Weapon_Attack<>Node<><>0<>0<><>::
 c_weapon_battery.gd::GDScript::3588599844383279227::1796779685::0::1::::C_Weapon_Battery<>Node<><>0<>0<><>::
 c_weapon_defend.gd::GDScript::461669703135642103::1796779685::0::1::::C_Weapon_Defend<>Node<><>0<>0<><>::
-::res://Themes/::1796779685
-base_game_theme.tres::Theme::860385223435097273::1796779685::0::1::::<><><>0<>0<><>::
+::res://Themes/::1797258829
+base_game_theme.tres::Theme::860385223435097273::1797258829::0::1::::<><><>0<>0<><>::

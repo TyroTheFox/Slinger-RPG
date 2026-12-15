@@ -84,6 +84,9 @@ const npc_battle_scene_characters = {
 	"test": preload("uid://bd3tuqc3m30gr")
 }
 
+## The base scene for the GUI Interaction point that is spawned at a Door's co-ordinates
+const gui_interaction_point_scene: PackedScene = preload("uid://bvf5kp04u577p")
+
 ## Dimensions of a Single Grid Square
 var grid_square_dimentions: Vector2 = Vector2(1.0, 1.0)
 ## Dimensions of the entry Grid Map space

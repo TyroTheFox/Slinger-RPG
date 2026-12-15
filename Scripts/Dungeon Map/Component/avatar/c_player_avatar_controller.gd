@@ -14,7 +14,7 @@ func _ready() -> void:
 	GameManager.map_manager_load_finished.connect(_on_map_load_complete)
 
 ## When the map is complete, sets up the variables for the Player Avatar
-func _on_map_load_complete(map_instance: Room_Map, map_data_component: C_Dungeon_Map):
+func _on_map_load_complete(map_instance: Room_Map, map_data_component: R_Dungeon_Map):
 	var map_default_spawn_position: Vector2i = map_data_component.map_data_resource.avatar_spawn_position
 
 	if SaveManager.check_for_first_save_made_status():

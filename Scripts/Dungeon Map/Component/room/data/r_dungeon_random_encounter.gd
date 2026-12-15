@@ -1,8 +1,8 @@
-extends Node
-class_name C_Dungeon_Random_Encounter
+extends Resource
+class_name R_Dungeon_Random_Encounter
 ## Dungeon Map Random Encounter Component that handles the random encounter system
 
-var dungeon_map_component: C_Dungeon_Map = null
+var dungeon_map_component: R_Dungeon_Map = null
 
 ## Initial Starting Encounter Die
 @export var starting_die: DiceRoller.game_die = DiceRoller.game_die.D12
@@ -47,7 +47,7 @@ var npcs_per_encounter: int = 1
 enum die_check_result { CRIT_SUCCESS, SUCCESS, FAILURE, CRIT_FAILURE}
 
 # Called when the node enters the scene tree for the first time. Sets initial values.
-func _ready() -> void:
+func _init() -> void:
 	CrabbyConsole.add_custom_command("roll_dice", func(): return DiceRoller.roll(DiceRoller.game_die.D6))
 	CrabbyConsole.add_custom_command("roll_for_encounter", func(): return roll_for_encounter())
 
@@ -94,7 +94,7 @@ func set_rolls_per_encounter_check_modifier(new_value: int):
 func start_encounter():
 	GameManager.set_current_encounter_data(pick_npcs_to_fight(), pick_room_cards(), pick_door_cards())
 	reset_encounter_die()
-	get_tree().call_group("Exploration_Scene", "start_battle_encounter")
+	GameManager.start_battle_encounter()
 
 ## Randomly picks a number of Room Cards from the GlobalVariables list
 func pick_room_cards() -> Array[Dictionary]:

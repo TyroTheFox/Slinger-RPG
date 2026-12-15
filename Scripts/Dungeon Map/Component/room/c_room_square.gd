@@ -25,7 +25,7 @@ class_name C_Room_Square
 ## The Square Data Component
 @onready var c_grid_room: C_Grid_Room = $C_Grid_Room
 ## Dungeon Squares Data Component for getting Square Data when needed
-var dungeon_squares_component: C_Dungeon_Squares = null
+var dungeon_squares_component: R_Dungeon_Squares = null
 ## List of Room Square IDs that are orthogonally adjacent and match this Square's colour
 var matching_neighbours: Array[int] = []
 ## Current Square ID

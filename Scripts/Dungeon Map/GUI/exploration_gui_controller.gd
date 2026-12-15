@@ -18,7 +18,7 @@ class_name Exploration_GUI_Controller
 @export var map_interaction_gui_component: GUI_C_Map_Interaction
 
 var map_node: Room_Map = null
-var map_data_node: C_Dungeon_Map = null
+var map_data_node: R_Dungeon_Map = null
 
 var room_grid: Array[Array] = []
 
@@ -48,11 +48,13 @@ func _ready() -> void:
 	map_interaction_gui_component.explortation_gui_controller = self
 
 	GameManager.map_manager_load_finished.connect(
-		func(map_instance: Room_Map, map_data_component: C_Dungeon_Map): 
+		func(map_instance: Room_Map, map_data_component: R_Dungeon_Map): 
 			map_node = map_instance
 			map_data_node = map_data_component
 			map_overlay_gui_component.process_room_data()
 	)
+
+	SignalBus.exploration_gui_controller_set_current_context_label_value.connect(set_current_context_label_value)
 
 ## Displays the Place Room Menu
 func display_place_shape_overlay():

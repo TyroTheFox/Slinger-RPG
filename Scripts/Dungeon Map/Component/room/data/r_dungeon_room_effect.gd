@@ -1,16 +1,16 @@
-extends Node
-class_name C_Dungeon_Room_Effect
+extends Resource
+class_name R_Dungeon_Room_Effect
 ## Dungeon Map Room Effect Data Component which manages data for the effect applied on each
 ## room from Door Cards
 
-var dungeon_map_component: C_Dungeon_Map = null
-var dungeon_room_component: C_Dungeon_Rooms = null
+var dungeon_map_component: R_Dungeon_Map = null
+var dungeon_room_component: R_Dungeon_Rooms = null
 
 ## Room Effect Dictionary Database Resource
 var database_resource: R_Dictionary_Database
 
 ## Used to initialise the database
-func _ready() -> void:
+func _init() -> void:
 	database_resource = R_Dictionary_Database.new()
 
 ## Either finds the context data entry or returns an empty Dictionary

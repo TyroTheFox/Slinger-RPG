@@ -3,9 +3,6 @@ class_name G_Game_Manager
 ## Global Game Manager that handles the Overall Game State, mainly transitioning between different
 ## Game Screens
 
-signal map_manager_progress_changed(progress)
-signal map_manager_load_finished(map_instance: Room_Map, map_data_component: C_Dungeon_Map)
-
 var current_encounter: Dictionary = {}
 
 var current_map: String = ""
@@ -49,6 +46,10 @@ func go_to_map_scene(reset_encounter_die: bool = false):
 
 func go_to_game_over_scene():
 	SceneManager.load_saved_scene(GlobalVariables.screen_state.GAME_OVER)
+
+func start_battle_encounter():
+	get_tree().call_group("Exploration_Scene", "save_game_data")
+	go_to_battle_scene()
 
 func grant_player_encounter_reward():
 	var player_data = SaveManager.get_current_player_data_resource()

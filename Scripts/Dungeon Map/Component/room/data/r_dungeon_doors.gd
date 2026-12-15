@@ -1,52 +1,18 @@
-extends Node
-class_name C_Dungeon_Doors
+extends Resource
+class_name R_Dungeon_Doors
 ## Dungeon Map Door Data Component which manages all doors in the Map
 
-## Debug Draw Node used to draw doors to the screen to make them easier to see
-@export var debug_draw: DebugDraw3D
-
-## The base scene for the GUI Interaction point that is spawned at a Door's co-ordinates
-@onready var gui_interaction_point_scene: PackedScene = preload("uid://bvf5kp04u577p")
-
-var dungeon_map_component: C_Dungeon_Map = null
+var dungeon_map_component: R_Dungeon_Map = null
 
 ## Door Dictionary Database Resource
 var database_resource: R_Dictionary_Database
 
-var draw_debug = true
-
 ## Sets up initial variables
-func _ready() -> void:
+func _init() -> void:
 	CrabbyConsole.add_custom_command("print_door_list", func(): print(database_resource.data))
 	CrabbyConsole.add_custom_command("print_door_count", func(): print(database_resource.entry_count()))
-	CrabbyConsole.add_custom_command("draw_door_debug", func(state: String): draw_debug = state == "1")
 
 	database_resource = R_Dictionary_Database.new()
-
-## Called on each Process tick, draws the Debug Draw shapes to the screen
-func _process(_delta: float) -> void:
-	if debug_draw and draw_debug:
-		if database_resource.entry_count() == 0:
-			return
-
-		var dungeon_squares_component = dungeon_map_component.dungeon_squares_component
-
-		for door_data in database_resource.get_data_filtered():
-			var square_1: C_Room_Square = dungeon_squares_component.get_square(door_data.square_id_1)
-			var square_2 = dungeon_squares_component.get_square(door_data.square_id_2)
-
-			var line_start_position = square_1.global_position
-			var line_end_position = square_2.global_position
-
-			line_start_position.y = 1
-			line_end_position.y = 1
-
-			debug_draw.draw_line(
-				line_start_position,
-				line_end_position,
-				Color.WHITE,
-				3.0
-			)
 
 ## Creates a new door entry from given Room and Square ids that the Door conntects
 func create_door_from_ids(room_id_1: int, square_id_1: int, room_id_2: int, square_2_id: int):
@@ -76,7 +42,7 @@ func update_doors_with_new_room_id(room_id: int, new_room_id: int):
 
 ## Creates a new Door Entry from a given Grid Position
 func add_door(grid_position: Vector2i):
-	var dungeon_rooms_component: C_Dungeon_Rooms = dungeon_map_component.dungeon_rooms_component
+	var dungeon_rooms_component: R_Dungeon_Rooms = dungeon_map_component.dungeon_rooms_component
 
 	var new_room_data: Dictionary = dungeon_rooms_component.find_room_data_from_grid_position(grid_position)
 
@@ -113,7 +79,7 @@ func check_rooms_already_have_door(room_id_1: int, room_id_2: int):
 
 ## Updates the Square Data with relevant door data
 func update_squares_with_doors():
-	var dungeon_squares_component: C_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
+	var dungeon_squares_component: R_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
 
 	for door_data in database_resource.get_data_filtered():
 		dungeon_squares_component.update_door_state(door_data.square_id_1, door_data.square_id_2)
@@ -122,7 +88,7 @@ func update_squares_with_doors():
 
 ## Creates a Door Interaction Point for a given Door Entry
 func create_door_interaction_point(door_data: Dictionary):
-	var dungeon_squares_component: C_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
+	var dungeon_squares_component: R_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
 
 	var square_1: C_Room_Square = dungeon_squares_component.get_square(door_data.square_id_1)
 	var square_2: C_Room_Square = dungeon_squares_component.get_square(door_data.square_id_2)
@@ -130,7 +96,7 @@ func create_door_interaction_point(door_data: Dictionary):
 	var square_1_grid_position = square_1.position
 	var square_2_grid_position = square_2.position
 
-	var new_door_interaction_point: Two_Grid_Pos_Interaction_Point = gui_interaction_point_scene.instantiate()
+	var new_door_interaction_point: Two_Grid_Pos_Interaction_Point = GlobalVariables.gui_interaction_point_scene.instantiate()
 	dungeon_map_component.room_map_component.interactable_space.add_child(new_door_interaction_point)
 	
 	new_door_interaction_point.set_up(square_1_grid_position, square_2_grid_position, door_data)
@@ -141,7 +107,7 @@ func create_door_interaction_point(door_data: Dictionary):
 
 ## Checks if any Door Interaction Point is attached to the Room the Player Avatar is currently in
 func check_if_attached_to_current_room() -> void:
-	var dungeon_rooms_component: C_Dungeon_Rooms = dungeon_map_component.dungeon_rooms_component
+	var dungeon_rooms_component: R_Dungeon_Rooms = dungeon_map_component.dungeon_rooms_component
 	var current_player_room = dungeon_rooms_component.find_room_data_from_grid_position(SaveManager.get_player_grid_position())
 
 	if current_player_room.id == -1:

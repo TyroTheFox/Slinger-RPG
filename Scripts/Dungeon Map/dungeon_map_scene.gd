@@ -60,7 +60,3 @@ func update_player_position_data(_current_room_id: int):
 
 	get_tree().call_group("Exploration_Scene", "update_encounter_check_values")
 	get_tree().call_group("Exploration_Scene", "perform_encounter_checks")
-
-func start_battle_encounter():
-	get_tree().call_group("Exploration_Scene", "save_game_data")
-	GameManager.go_to_battle_scene()

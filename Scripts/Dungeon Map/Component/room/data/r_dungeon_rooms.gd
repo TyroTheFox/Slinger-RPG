@@ -1,14 +1,14 @@
-extends Node
-class_name C_Dungeon_Rooms
+extends Resource
+class_name R_Dungeon_Rooms
 ## Dungeom Map Room Data Component that manages data about each Room in the Map
 
-var dungeon_map_component: C_Dungeon_Map = null
+var dungeon_map_component: R_Dungeon_Map = null
 
 ## Room Dictionary Database Resource for holding Room Data
 var database_resource: R_Dictionary_Database
 
 # Called when the node enters the scene tree for the first time. Sets up initial values.
-func _ready() -> void:
+func _init() -> void:
 	CrabbyConsole.add_custom_command("print_room_list", func(): print(database_resource.data))
 	CrabbyConsole.add_custom_command("print_room_count", func(): print(database_resource.entry_count()))
 	CrabbyConsole.add_custom_command("print_current_room_context", func(): 
@@ -185,7 +185,7 @@ func create_new_room_data(room_square: C_Room_Square):
 
 ## Updates a Room Entry with a new Room Square as part of it
 func update_existing_room_data(found_room_index: int, room_square: C_Room_Square):
-	var dungeon_squares_component: C_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
+	var dungeon_squares_component: R_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
 	var square_list: Array[C_Room_Square] = dungeon_squares_component.square_list
 
 	# Room does exist, check if already registered
@@ -293,7 +293,7 @@ func check_if_room_1_is_adjacent_to_room_2(room_id_1: int, room_id_2: int) -> bo
 
 ## Check if a given Room Square is touching or overlapping with another Room Square
 func check_if_square_1_is_intersecting_with_square_2(square_id_1: int, square_id_2: int) -> bool:
-	var dungeon_squares_component: C_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
+	var dungeon_squares_component: R_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
 
 	var sqaure_1_data: C_Room_Square = dungeon_squares_component.get_square(square_id_1)
 	var square_2_data: C_Room_Square = dungeon_squares_component.get_square(square_id_2)
@@ -315,7 +315,7 @@ func check_if_square_1_is_intersecting_with_square_2(square_id_1: int, square_id
 
 ## Calculate the shortest distance between two given Room Squares
 func check_shortest_distance_between_room_squares(room_id_1: int, room_id_2: int) -> Dictionary:
-	var dungeon_squares_component: C_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
+	var dungeon_squares_component: R_Dungeon_Squares = dungeon_map_component.dungeon_squares_component
 	var square_list: Array[C_Room_Square] = dungeon_squares_component.square_list
 
 	var return_data = { "id_1": -1, "id_2": -1}
